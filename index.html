@@ -3,14 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monk-Mode Backend &amp; Systems Playbook · Junior → Mid-Level</title>
-  <meta name="description" content="48-week Zero-AI Monk-Mode Backend & T-Shaped Systems Engineering roadmap: Node internals, PostgreSQL 18 RLS, Kysely, Durable Workers, Surgical Docker/Azure, Production AI & OAuth 2.1 MCP, and Go." />
+  <title>Manual Spine · AI Velocity — Backend &amp; Systems Playbook (v2)</title>
+  <meta name="description" content="v2 AI-Era Backend & T-Shaped Systems Roadmap: 30% Manual Spine + 70% AI Velocity across NestJS, Kysely, PostgreSQL 18 FORCE RLS, React Seam, Workers, AI/MCP, and Go." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Fira+Code:wght@400;500;600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* 4pt Semantic Spacing Scale */
       --space-2xs: 0.25rem;
       --space-xs: 0.5rem;
       --space-sm: 0.75rem;
@@ -21,26 +20,25 @@
       --space-3xl: 4rem;
       --space-4xl: 6rem;
 
-      /* Typography */
       --font-display: 'Archivo', sans-serif;
       --font-body: 'Public Sans', sans-serif;
       --font-mono: 'Fira Code', monospace;
 
-      /* Easing */
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
 
-      /* Default Obsidian Flight-Manual Palette (OKLCH mineral slate + phosphor amber + oxidized jade) */
+      /* Obsidian Flight-Manual Dark (OKLCH mineral slate + amber signal + jade) */
       --bg-canvas: oklch(0.165 0.013 236);
       --bg-panel: oklch(0.204 0.015 236);
       --bg-elevated: oklch(0.242 0.017 236);
-      --bg-signal-tint: oklch(0.252 0.038 74);
-      --bg-drill-tint: oklch(0.238 0.032 215);
+      --bg-spine-tint: oklch(0.248 0.038 74);
+      --bg-ai-tint: oklch(0.236 0.032 218);
+      --bg-win-tint: oklch(0.242 0.036 145);
       --bg-done-tint: oklch(0.235 0.034 162);
 
       --ink-primary: oklch(0.935 0.008 86);
-      --ink-secondary: oklch(0.765 0.013 236);
-      --ink-muted: oklch(0.615 0.014 236);
+      --ink-secondary: oklch(0.768 0.013 236);
+      --ink-muted: oklch(0.618 0.014 236);
 
       --line-subtle: oklch(0.295 0.018 236);
       --line-strong: oklch(0.445 0.022 236);
@@ -49,7 +47,7 @@
       --signal-hover: oklch(0.83 0.135 76);
       --signal-on: oklch(0.17 0.016 236);
 
-      --drill-accent: oklch(0.76 0.095 215);
+      --ai-accent: oklch(0.76 0.095 218);
       --done-accent: oklch(0.725 0.125 162);
 
       --badge-bg: oklch(0.275 0.02 236);
@@ -60,8 +58,9 @@
       --bg-canvas: oklch(0.968 0.008 92);
       --bg-panel: oklch(0.988 0.004 92);
       --bg-elevated: oklch(0.944 0.011 90);
-      --bg-signal-tint: oklch(0.942 0.032 62);
-      --bg-drill-tint: oklch(0.942 0.022 225);
+      --bg-spine-tint: oklch(0.942 0.032 64);
+      --bg-ai-tint: oklch(0.944 0.024 225);
+      --bg-win-tint: oklch(0.946 0.028 152);
       --bg-done-tint: oklch(0.945 0.028 160);
 
       --ink-primary: oklch(0.205 0.02 236);
@@ -75,7 +74,7 @@
       --signal-hover: oklch(0.44 0.15 46);
       --signal-on: oklch(0.985 0.005 92);
 
-      --drill-accent: oklch(0.44 0.105 228);
+      --ai-accent: oklch(0.44 0.105 228);
       --done-accent: oklch(0.46 0.118 160);
 
       --badge-bg: oklch(0.23 0.022 236);
@@ -132,7 +131,7 @@
       border-radius: 2px;
     }
 
-    /* Command Bar (Sticky Top) */
+    /* Sticky Top Command Bar */
     .command-bar {
       position: sticky;
       top: 0;
@@ -157,7 +156,7 @@
       align-items: center;
       gap: var(--space-sm);
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       letter-spacing: 0.04em;
       color: var(--ink-secondary);
     }
@@ -171,7 +170,6 @@
       text-transform: uppercase;
     }
 
-    /* Monk-Mode Timer Strip */
     .timer-cluster {
       display: flex;
       flex-wrap: wrap;
@@ -185,7 +183,7 @@
 
     .timer-cluster.is-running {
       border-color: var(--signal);
-      background-color: var(--bg-signal-tint);
+      background-color: var(--bg-spine-tint);
     }
 
     .timer-readout {
@@ -200,7 +198,7 @@
 
     .timer-select {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       background-color: var(--bg-panel);
       color: var(--ink-secondary);
       border: 1px solid var(--line-subtle);
@@ -248,14 +246,13 @@
       border-color: var(--signal-hover);
     }
 
-    /* Active Monk-Mode Banner */
     .monk-banner {
       display: none;
-      background-color: var(--bg-signal-tint);
+      background-color: var(--bg-spine-tint);
       border-bottom: 1px solid var(--signal);
       padding: 0.4rem clamp(1rem, 2.5vw, 2.25rem);
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--ink-primary);
       text-align: center;
       letter-spacing: 0.02em;
@@ -265,11 +262,11 @@
       display: block;
     }
 
-    /* Hero Spec Header */
+    /* Editorial Masthead */
     .spec-header {
       max-width: 1400px;
       margin: 0 auto;
-      padding: clamp(2rem, 4.5vw, 3.5rem) clamp(1rem, 2.5vw, 2.25rem) var(--space-2xl);
+      padding: clamp(2rem, 4vw, 3.25rem) clamp(1rem, 2.5vw, 2.25rem) var(--space-2xl);
       border-bottom: 1px solid var(--line-strong);
       display: grid;
       grid-template-columns: 1fr;
@@ -278,7 +275,7 @@
 
     @media (min-width: 980px) {
       .spec-header {
-        grid-template-columns: 1.35fr 1fr;
+        grid-template-columns: 1.32fr 1fr;
         align-items: end;
       }
     }
@@ -294,21 +291,20 @@
 
     .spec-title {
       font-family: var(--font-display);
-      font-size: clamp(2rem, 3.8vw, 3.25rem);
+      font-size: clamp(2rem, 3.7vw, 3.15rem);
       font-weight: 800;
-      line-height: 1.06;
+      line-height: 1.07;
       letter-spacing: -0.025em;
       margin: 0 0 var(--space-md);
     }
 
     .spec-summary {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       color: var(--ink-secondary);
       max-width: 66ch;
       margin: 0;
     }
 
-    /* Anti-Atrophy Protocol Box (Crisp 1px grid, zero side-stripes) */
     .protocol-box {
       background-color: var(--bg-panel);
       border: 1px solid var(--line-subtle);
@@ -338,23 +334,83 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: var(--space-sm);
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       line-height: 1.45;
     }
 
     .rule-code {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--ink-muted);
       display: block;
       margin-bottom: 2px;
+    }
+
+    /* Interactive 5-Point AI PR Diff Gate (Daily Workday Tool!) */
+    .pr-gate-strip {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: var(--space-lg) clamp(1rem, 2.5vw, 2.25rem);
+      border-bottom: 1px solid var(--line-subtle);
+      background-color: var(--bg-panel);
+    }
+
+    .pr-gate-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .pr-gate-title {
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ai-accent);
+      margin: 0;
+    }
+
+    .pr-gate-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+    }
+
+    .pr-gate-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-xs);
+    }
+
+    .pr-gate-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      padding: 0.5rem 0.6rem;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--line-subtle);
+      border-radius: 2px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      line-height: 1.38;
+    }
+
+    .pr-gate-item.is-checked {
+      background-color: var(--bg-done-tint);
+      border-color: var(--done-accent);
     }
 
     /* 4-Pillar Skill Telemetry Strip */
     .pillars-strip {
       max-width: 1400px;
       margin: 0 auto;
-      padding: var(--space-xl) clamp(1rem, 2.5vw, 2.25rem);
+      padding: var(--space-lg) clamp(1rem, 2.5vw, 2.25rem);
       border-bottom: 1px solid var(--line-subtle);
     }
 
@@ -369,7 +425,7 @@
 
     .pillars-title {
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--ink-secondary);
@@ -377,14 +433,14 @@
     }
 
     .pillars-sub {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--ink-muted);
       margin: 0;
     }
 
     .pillars-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: var(--space-md);
     }
 
@@ -406,7 +462,7 @@
 
     .pillar-name {
       font-family: var(--font-display);
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 700;
       margin: 0;
     }
@@ -456,7 +512,7 @@
       color: var(--ink-muted);
     }
 
-    /* Main Two-Column Shell */
+    /* Main Workspace */
     .main-grid {
       max-width: 1400px;
       margin: 0 auto;
@@ -468,7 +524,7 @@
 
     @media (min-width: 1040px) {
       .main-grid {
-        grid-template-columns: 300px minmax(0, 1fr);
+        grid-template-columns: 305px minmax(0, 1fr);
         align-items: start;
       }
     }
@@ -538,7 +594,6 @@
       margin: 0;
     }
 
-    /* Search & Filter Matrix */
     .filter-box {
       display: flex;
       flex-direction: column;
@@ -568,8 +623,8 @@
 
     .filter-chip {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      padding: 0.25rem 0.52rem;
+      font-size: 0.71rem;
+      padding: 0.25rem 0.5rem;
       border: 1px solid var(--line-subtle);
       background-color: var(--bg-panel);
       color: var(--ink-secondary);
@@ -589,7 +644,6 @@
       font-weight: 600;
     }
 
-    /* Phase Jump List */
     .phase-nav {
       list-style: none;
       margin: 0;
@@ -605,9 +659,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.55rem 0.2rem;
+      padding: 0.52rem 0.2rem;
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 500;
       color: var(--ink-secondary);
     }
@@ -619,62 +673,25 @@
 
     .phase-counter {
       font-family: var(--font-mono);
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       color: var(--ink-muted);
       font-variant-numeric: tabular-nums;
     }
 
-    /* Content Stream */
+    /* Roadmap Stream */
     .roadmap-stream {
       display: flex;
       flex-direction: column;
-      gap: var(--space-3xl);
+      gap: var(--space-2xl);
     }
 
-    .phase-section {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xl);
+    .stage-unit {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--line-subtle);
       scroll-margin-top: 5rem;
     }
 
-    .phase-banner {
-      padding-bottom: var(--space-md);
-      border-bottom: 2px solid var(--line-strong);
-    }
-
-    .phase-tag {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--signal);
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .phase-heading {
-      font-family: var(--font-display);
-      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
-      font-weight: 800;
-      margin: 0;
-      letter-spacing: -0.02em;
-    }
-
-    .phase-objective {
-      font-size: 0.96rem;
-      color: var(--ink-secondary);
-      max-width: 72ch;
-      margin: var(--space-xs) 0 0;
-    }
-
-    /* Module Accordion Spread */
-    .module-unit {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--line-subtle);
-    }
-
-    .module-header-btn {
+    .stage-header-btn {
       width: 100%;
       background: none;
       border: none;
@@ -689,22 +706,26 @@
       gap: var(--space-md);
     }
 
-    .module-header-btn:hover {
+    .stage-header-btn:hover {
       background-color: var(--bg-elevated);
     }
 
-    .module-title-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
+    .stage-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--signal);
+      display: block;
+      margin-bottom: 4px;
     }
 
-    .module-title {
+    .stage-title {
       font-family: var(--font-display);
-      font-size: 1.22rem;
-      font-weight: 700;
-      margin: 0;
-      line-height: 1.25;
+      font-size: clamp(1.25rem, 2vw, 1.55rem);
+      font-weight: 800;
+      margin: 0 0 var(--space-xs);
+      line-height: 1.2;
     }
 
     .token-row {
@@ -715,15 +736,15 @@
 
     .tech-token {
       font-family: var(--font-mono);
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       font-weight: 500;
       background-color: var(--badge-bg);
       color: var(--badge-ink);
-      padding: 0.14rem 0.45rem;
+      padding: 0.14rem 0.44rem;
       border-radius: 2px;
     }
 
-    .module-meta-right {
+    .stage-meta-right {
       display: flex;
       align-items: center;
       gap: var(--space-sm);
@@ -739,29 +760,29 @@
       transition: transform 240ms var(--ease-out-expo);
     }
 
-    .module-unit[data-collapsed="true"] .fold-arrow {
+    .stage-unit[data-collapsed="true"] .fold-arrow {
       transform: rotate(-90deg);
     }
 
-    .module-unit[data-collapsed="true"] .module-header-btn {
+    .stage-unit[data-collapsed="true"] .stage-header-btn {
       border-bottom-color: transparent;
     }
 
-    .module-collapse {
+    .stage-collapse {
       display: grid;
       grid-template-rows: 1fr;
       transition: grid-template-rows 260ms var(--ease-out-expo);
     }
 
-    .module-unit[data-collapsed="true"] .module-collapse {
+    .stage-unit[data-collapsed="true"] .stage-collapse {
       grid-template-rows: 0fr;
     }
 
-    .module-collapse-inner {
+    .stage-collapse-inner {
       overflow: hidden;
     }
 
-    .module-spread {
+    .stage-spread {
       padding: var(--space-lg);
       display: grid;
       grid-template-columns: 1fr;
@@ -769,10 +790,16 @@
     }
 
     @media (min-width: 840px) {
-      .module-spread {
+      .stage-spread {
         grid-template-columns: 0.72fr 1.28fr;
         align-items: start;
       }
+    }
+
+    .transfer-col {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
     }
 
     .transfer-brief {
@@ -795,6 +822,24 @@
       font-weight: 600;
     }
 
+    .spec-link-box {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.45rem 0.7rem;
+      border: 1px solid var(--line-strong);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      text-decoration: none;
+      border-radius: 2px;
+    }
+
+    .spec-link-box:hover {
+      border-color: var(--signal);
+      color: var(--signal);
+      text-decoration: none;
+    }
+
     .task-clusters {
       display: flex;
       flex-direction: column;
@@ -812,14 +857,19 @@
       border-bottom: 1px solid var(--line-subtle);
     }
 
-    .cluster-heading.is-drill {
-      color: var(--drill-accent);
-      border-bottom-color: var(--drill-accent);
-    }
-
-    .cluster-heading.is-system {
+    .cluster-heading.is-spine {
       color: var(--signal);
       border-bottom-color: var(--signal);
+    }
+
+    .cluster-heading.is-ai {
+      color: var(--ai-accent);
+      border-bottom-color: var(--ai-accent);
+    }
+
+    .cluster-heading.is-win {
+      color: var(--done-accent);
+      border-bottom-color: var(--done-accent);
     }
 
     .task-list {
@@ -845,13 +895,18 @@
       background-color: var(--bg-elevated);
     }
 
-    .task-row.kind-drill {
-      background-color: var(--bg-drill-tint);
+    .task-row.kind-spine {
+      background-color: var(--bg-spine-tint);
       border-color: var(--line-subtle);
     }
 
-    .task-row.kind-system {
-      background-color: var(--bg-signal-tint);
+    .task-row.kind-ai {
+      background-color: var(--bg-ai-tint);
+      border-color: var(--line-subtle);
+    }
+
+    .task-row.kind-win {
+      background-color: var(--bg-win-tint);
       border-color: var(--line-subtle);
     }
 
@@ -980,7 +1035,7 @@
       .main-grid {
         grid-template-columns: 1fr !important;
       }
-      .module-unit[data-collapsed="true"] .module-collapse {
+      .stage-unit[data-collapsed="true"] .stage-collapse {
         grid-template-rows: 1fr !important;
       }
     }
@@ -988,22 +1043,22 @@
 </head>
 <body>
 
-  <!-- Top Command Bar with Built-in Monk-Mode Sprint Timer -->
+  <!-- Top Command Bar -->
   <header class="command-bar">
     <div class="command-inner">
       <div class="sys-id">
-        <span class="sys-tag">Monk Mode</span>
-        <span>Backend &amp; Systems Playbook · 48-Week Spec</span>
+        <span class="sys-tag">v2 · 30/70 Split</span>
+        <span>Manual Spine · AI Velocity Playbook</span>
       </div>
 
-      <div class="timer-cluster" id="timerCluster" aria-label="Zero-AI Monk-Mode Sprint Timer">
-        <select id="timerPreset" class="timer-select" aria-label="Select study block duration">
-          <option value="45">45m Weekday Pre-Work</option>
-          <option value="60">60m Weekday Morning</option>
-          <option value="90">90m Weekend Lab Block</option>
+      <div class="timer-cluster" id="timerCluster" aria-label="Manual Spine Focus Timer">
+        <select id="timerPreset" class="timer-select" aria-label="Select focus session type">
+          <option value="20">20m First-Pass Debug (No AI)</option>
+          <option value="45" selected>45m Weekday Morning Spine</option>
+          <option value="90">90m Weekend BeaconCRM Lab</option>
         </select>
         <span class="timer-readout" id="timerDisplay">45:00</span>
-        <button type="button" class="btn btn-signal" id="timerStartBtn">Start Sprint</button>
+        <button type="button" class="btn btn-signal" id="timerStartBtn">Start Focus</button>
         <button type="button" class="btn" id="timerResetBtn">Reset</button>
       </div>
 
@@ -1019,93 +1074,114 @@
   </header>
 
   <div class="monk-banner" id="monkBanner" role="status">
-    STRICT MONK MODE ACTIVE — Copilot &amp; AI Chat OFF. Allowed: Official Docs, RFCs, psql, EXPLAIN (ANALYZE, BUFFERS), Debugger &amp; Stack Traces.
+    MANUAL SPINE TIMER ACTIVE — Write schemas, SQL/RLS, state invariants, or trace logs yourself first. Save AI for boilerplate after the spine is locked.
   </div>
 
-  <!-- Editorial Flight-Manual Header -->
+  <!-- Masthead -->
   <section class="spec-header">
     <div>
-      <p class="spec-kicker">7 Months YOE Junior → Mid-Level Backend &amp; API Engineer (18–20 Months YOE)</p>
-      <h1 class="spec-title">The Anti-Atrophy Backend &amp; Systems Playbook</h1>
+      <p class="spec-kicker">Junior (7 Mo YOE) → High-Velocity Mid-Level Backend &amp; Product Engineer</p>
+      <h1 class="spec-title">Manual Spine (30%), AI Velocity (70%)</h1>
       <p class="spec-summary">
-        Engineered to rebuild raw, unassisted muscle across your daily <strong>TypeScript · NestJS · Kysely · PostgreSQL 18 (RLS) · Docker/Azure · AI/MCP</strong> stack (60%), then sharpen concurrency and systems instincts in <strong>Go</strong> (40%) through 5 surgical mini-systems and 1 live dual-runtime Capstone.
+        Zero 500-page textbook walls and zero repetitive repo setup. Build <strong>one evolving flagship system (<code>BeaconCRM</code>: NestJS + Kysely + Postgres 18 RLS + React + Go Sidecar)</strong> across 6 smooth stages—hand-crafting the high-risk 30% while delegating boilerplate to AI so you ship faster at work every week.
       </p>
     </div>
 
-    <aside class="protocol-box" aria-label="Strict Monk-Mode Operating Rules">
+    <aside class="protocol-box" aria-label="Operating Rules">
       <h2 class="protocol-heading">
-        <span>Strict Zero-AI Operating Rules</span>
+        <span>The AI-Era Operating Split</span>
         <span id="loggedFocusReadout">0m logged</span>
       </h2>
       <ul class="protocol-rules">
         <li>
-          <span class="rule-code">RULE 01 / NO CODEGEN</span>
-          Copilot, ghost text, and AI chat remain closed for all 7–10 weekly study hours.
+          <span class="rule-code">30% MANUAL SPINE</span>
+          Hand-write schemas, SQL/RLS, state transitions, and key integration tests.
         </li>
         <li>
-          <span class="rule-code">RULE 02 / MORNINGS FIRST</span>
-          4× 45–60m weekday mornings <em>before</em> opening Claude at work + 1× 3.5h weekend lab.
+          <span class="rule-code">70% AI VELOCITY</span>
+          Write a 15-line spec, let AI scaffold NestJS/React plumbing, audit the diff.
         </li>
         <li>
-          <span class="rule-code">RULE 03 / DISSECT BY HAND</span>
-          Trace your production monorepo's RLS, Kysely <code>Trx</code>, and workers manually without AI.
+          <span class="rule-code">20-MIN DEBUG RULE</span>
+          Read stack traces, logs &amp; <code>EXPLAIN ANALYZE</code> yourself for 20m before prompting.
         </li>
         <li>
-          <span class="rule-code">RULE 04 / ADR + TESTS</span>
-          Every mini-system ships with an ADR note and real-DB integration tests.
+          <span class="rule-code">1 WORK WIN / STAGE</span>
+          Convert every stage into a visible Monday-to-Friday PR improvement at work.
         </li>
       </ul>
     </aside>
   </section>
 
-  <!-- 4-Pillar Self-Assessment Telemetry -->
+  <!-- Interactive Daily 5-Point AI PR Diff Auditor (Use at Work Every Day!) -->
+  <section class="pr-gate-strip" aria-label="Daily 5-Point AI PR Diff Auditor">
+    <div class="pr-gate-header">
+      <h2 class="pr-gate-title">Daily Workday Tool · 5-Point AI PR Diff Audit Gate (Check Before Pushing Any AI Code)</h2>
+      <div class="pr-gate-actions">
+        <span id="auditedPrCountText">0 PRs Audited</span>
+        <button type="button" class="btn btn-signal" id="logPrAuditBtn">Log Audited PR &amp; Reset</button>
+      </div>
+    </div>
+    <div class="pr-gate-grid" id="prGateGrid">
+      <label class="pr-gate-item"><input type="checkbox" class="task-check pr-gate-chk" data-gate="0" /><span><strong>1. Same Trx?</strong> Multi-table + job-staging writes share one Kysely <code>Trx</code>.</span></label>
+      <label class="pr-gate-item"><input type="checkbox" class="task-check pr-gate-chk" data-gate="1" /><span><strong>2. RLS Scoped?</strong> Runs as <code>app_user</code>; cross-dept UUID returns 0 rows / 404.</span></label>
+      <label class="pr-gate-item"><input type="checkbox" class="task-check pr-gate-chk" data-gate="2" /><span><strong>3. Zero N+1?</strong> No DB query inside loops; filters match composite indexes.</span></label>
+      <label class="pr-gate-item"><input type="checkbox" class="task-check pr-gate-chk" data-gate="3" /><span><strong>4. Retry-Safe?</strong> Double-click or duplicate webhook won't double-write.</span></label>
+      <label class="pr-gate-item"><input type="checkbox" class="task-check pr-gate-chk" data-gate="4" /><span><strong>5. Timeouts &amp; Logs?</strong> External HTTP has timeout; logs redact tokens/PII.</span></label>
+    </div>
+  </section>
+
+  <!-- 4-Pillar Self-Rating Telemetry -->
   <section class="pillars-strip" aria-label="Unassisted Skill Baseline and Target Ratings">
     <div class="pillars-header">
-      <h2 class="pillars-title">Unassisted Skill Calibration (Rate Honest Comfort Without AI: 1.0 → 5.0)</h2>
-      <p class="pillars-sub">Started at 2.5 / 5 across all pillars · Target: 4.5 / 5 by Week 48</p>
+      <h2 class="pillars-title">Unassisted Spine Calibration (Rate Honest Comfort Without AI: 1.0 → 5.0)</h2>
+      <p class="pillars-sub">Started at 2.5 / 5 · Target: 4.5 / 5 by Month 12</p>
     </div>
     <div class="pillars-grid" id="pillarsGrid"></div>
   </section>
 
   <!-- Main Workspace -->
   <div class="main-grid">
-    <aside class="rail" aria-label="Workbook Telemetry and Filters">
+    <aside class="rail" aria-label="Progress and Stage Navigation">
       <div class="telemetry-box">
         <div class="telemetry-row">
-          <span class="telemetry-label">Roadmap Completion</span>
+          <span class="telemetry-label">6-Stage Progression</span>
           <span class="telemetry-big" id="overallPct">0%</span>
         </div>
         <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallBar">
           <div class="meter-fill" id="overallFill"></div>
         </div>
-        <p class="telemetry-caption" id="overallCountText">0 of 0 deliverables verified.</p>
+        <p class="telemetry-caption" id="overallCountText">0 of 0 items completed.</p>
       </div>
 
       <div class="filter-box">
-        <label for="queryInput" class="telemetry-label">Filter by Topic, Spec, or Primitive</label>
-        <input type="search" id="queryInput" class="search-field" placeholder="e.g. RLS, Kysely, SKIP LOCKED, OAuth 2.1, Go..." />
-        <div class="chip-group" role="group" aria-label="Filter item category">
+        <label for="queryInput" class="telemetry-label">Search Concept or Tool</label>
+        <input type="search" id="queryInput" class="search-field" placeholder="e.g. Kysely, RLS, React, Docker, MCP, Go..." />
+        <div class="chip-group" role="group" aria-label="Filter by mode">
           <button type="button" class="filter-chip" data-mode="all" aria-pressed="true">All</button>
           <button type="button" class="filter-chip" data-mode="todo" aria-pressed="false">Unfinished</button>
-          <button type="button" class="filter-chip" data-mode="drill" aria-pressed="false">Work-Repo Drills</button>
-          <button type="button" class="filter-chip" data-mode="system" aria-pressed="false">Mini-Systems</button>
+          <button type="button" class="filter-chip" data-mode="spine" aria-pressed="false">Manual Spine (30%)</button>
+          <button type="button" class="filter-chip" data-mode="ai" aria-pressed="false">AI Velocity (70%)</button>
+          <button type="button" class="filter-chip" data-mode="win" aria-pressed="false">Work Wins &amp; DSA</button>
         </div>
       </div>
 
-      <nav aria-label="Phase Navigation">
+      <nav aria-label="6 Stages">
         <ul class="phase-nav">
-          <li><a class="phase-link" href="#phase-1"><span>Phase 1 · Node, HTTP &amp; RLS</span><span class="phase-counter" data-nav-count="phase-1">0/0</span></a></li>
-          <li><a class="phase-link" href="#phase-2"><span>Phase 2 · Workers &amp; Docker/Azure</span><span class="phase-counter" data-nav-count="phase-2">0/0</span></a></li>
-          <li><a class="phase-link" href="#phase-3"><span>Phase 3 · AI Pipelines &amp; MCP</span><span class="phase-counter" data-nav-count="phase-3">0/0</span></a></li>
-          <li><a class="phase-link" href="#phase-4"><span>Phase 4 · Go &amp; Capstone Launch</span><span class="phase-counter" data-nav-count="phase-4">0/0</span></a></li>
+          <li><a class="phase-link" href="#stage-1"><span>Stage 1 · Core SQL &amp; React Seam</span><span class="phase-counter" data-nav-count="stage-1">0/0</span></a></li>
+          <li><a class="phase-link" href="#stage-2"><span>Stage 2 · FORCE RLS &amp; Cascades</span><span class="phase-counter" data-nav-count="stage-2">0/0</span></a></li>
+          <li><a class="phase-link" href="#stage-3"><span>Stage 3 · Workers &amp; Docker/CI</span><span class="phase-counter" data-nav-count="stage-3">0/0</span></a></li>
+          <li><a class="phase-link" href="#stage-4"><span>Stage 4 · AI Triage &amp; MCP</span><span class="phase-counter" data-nav-count="stage-4">0/0</span></a></li>
+          <li><a class="phase-link" href="#stage-5"><span>Stage 5 · Go Ingest Sidecar</span><span class="phase-counter" data-nav-count="stage-5">0/0</span></a></li>
+          <li><a class="phase-link" href="#stage-6"><span>Stage 6 · Cloud Ship &amp; ADRs</span><span class="phase-counter" data-nav-count="stage-6">0/0</span></a></li>
         </ul>
       </nav>
     </aside>
 
     <main class="roadmap-stream">
       <div class="empty-box" id="emptyBox">
-        <h3>Zero matching tasks for current filter</h3>
-        <p>Try searching for <code>RLS</code>, <code>Kysely</code>, <code>MCP</code>, <code>Docker</code>, <code>pgx</code>, or reset active filters to view all 48 weeks.</p>
+        <h3>No matching items for current filter</h3>
+        <p>Try searching for <code>RLS</code>, <code>Kysely</code>, <code>React</code>, <code>SKIP LOCKED</code>, <code>MCP</code>, or reset your filter chips.</p>
         <button type="button" class="btn btn-signal" id="clearFiltersBtn">Reset Filters</button>
       </div>
 
@@ -1114,466 +1190,430 @@
   </div>
 
   <footer>
-    <span>Monk-Mode Backend &amp; T-Shaped Systems Playbook · Local Progress Persisted Automatically</span>
+    <span>v2 Manual Spine · AI Velocity Backend Playbook · Progress Saved Locally</span>
     <button type="button" class="btn" id="wipeProgressBtn">Reset Workbook State</button>
   </footer>
 
   <script>
     const INITIAL_PILLARS = [
       { id: "sql_rls", name: "1. Postgres 18, Raw SQL & RLS", score: 2.5, target: 4.5 },
-      { id: "http_api", name: "2. HTTP, API Contracts & Syncs", score: 2.5, target: 4.5 },
-      { id: "async_go", name: "3. Node Event Loop & Go Concurrency", score: 2.5, target: 4.5 },
-      { id: "infra_ai", name: "4. Testing, Docker/Azure & AI/MCP", score: 2.5, target: 4.5 }
+      { id: "http_seam", name: "2. API Contracts, Syncs & React Seam", score: 2.5, target: 4.5 },
+      { id: "async_go", name: "3. Async Queues & Go Concurrency", score: 2.5, target: 4.5 },
+      { id: "infra_ai", name: "4. AI Diff Auditing, Docker & MCP", score: 2.5, target: 4.5 }
     ];
 
-    const ROADMAP = [
+    const STAGES = [
       {
-        id: "phase-1",
-        tag: "Phase 01 · Weeks 1–12 (Months 1–3)",
-        title: "Runtime, HTTP Protocols & PostgreSQL 18 Relational Truth",
-        objective: "Cure blank-page syntax freeze and query-builder blind spots by mastering raw Node.js streams, HTTP RFCs, explicit TypeScript runtime parsing, Postgres MVCC/EXPLAIN tuning, and FORCE ROW LEVEL SECURITY.",
-        modules: [
+        id: "stage-1",
+        eyebrow: "Stage 01 · Months 1–2 (Weeks 1–8) · Start BeaconCRM",
+        title: "Work-Stack Core: SQL Indexes, Kysely Trx & The React ↔ API Seam",
+        tokens: ["NESTJS", "KYSELY TRX", "CURSOR PAGINATION", "REACT SEAM"],
+        specUrl: "./stages/stage-1-work-stack-core/SPEC.md",
+        whySmooth: "Starts 100% inside your daily NestJS + Kysely + Postgres + React stack using short browser exercises—zero academic detours, immediate Monday-to-Friday speed.",
+        clusters: [
           {
-            id: "p1-m1",
-            title: "Weeks 1–6: Node.js Internals, Explicit TypeScript Parsing & HTTP RFCs",
-            tokens: ["NODE:HTTP", "STREAMS", "RFC 9110 / 9457", "IDEMPOTENCY"],
-            transferTitle: "Day-Job Leverage",
-            transferNote: "Understanding raw sockets (127.0.0.1 vs ::1), request lifecycles, and hand-written DTO parsers makes NestJS controllers feel transparent instead of magical.",
-            clusters: [
+            heading: "Bite-Sized Interactive & Visual Prep (1–3 Hrs Max Before Coding)",
+            kind: "study",
+            items: [
               {
-                heading: "Primary Books, Docs & Specs",
-                kind: "study",
-                items: [
-                  {
-                    id: "p1a-ndp",
-                    badge: "Book",
-                    title: "Node.js Design Patterns (4th Ed.) — Event Loop, Async Flow & Stream Backpressure",
-                    url: "https://nodejs.org/en/learn/modules/backpressuring-in-streams",
-                    detail: "Pair book chapters with official Node.js guides on Event Loop phases and stream pipeline backpressure."
-                  },
-                  {
-                    id: "p1a-rfcs",
-                    badge: "RFC / Docs",
-                    title: "MDN HTTP Guides + RFC 9110 (HTTP Semantics) + RFC 9457 (Problem Details JSON)",
-                    url: "https://www.rfc-editor.org/rfc/rfc9457",
-                    detail: "Master status codes, caching/ETags, CORS preflight mechanics, timeouts, and structured error contracts."
-                  },
-                  {
-                    id: "p1a-ts",
-                    badge: "Interactive",
-                    title: "Total TypeScript Free Tutorials — Narrowing, Generics & Discriminated Unions",
-                    url: "https://www.totaltypescript.com/tutorials",
-                    detail: "Practice writing pure Record<string, unknown> runtime parsers without class-validator decorators."
-                  },
-                  {
-                    id: "p1a-hussein",
-                    badge: "YouTube",
-                    title: "Hussein Nasser — TCP Connection Pooling, TLS Handshakes, Reverse Proxies & HTTP/2",
-                    url: "https://www.youtube.com/@hnasr",
-                    detail: "Build mental models of what happens on the wire before a request reaches Node."
-                  }
-                ]
+                id: "s1-pgex",
+                badge: "Interactive SQL",
+                title: "SQLBolt Warm-Up → PostgreSQL Exercises (pgexercises.com: Joins & Aggregates)",
+                url: "https://pgexercises.com/",
+                detail: "Type real Postgres queries in the browser until JOINs, GROUP BY, and subqueries feel automatic."
               },
               {
-                heading: "Weekday Morning Work-Repo Dissection Drills (Zero Claude)",
-                kind: "drill",
-                items: [
-                  {
-                    id: "p1a-drill1",
-                    badge: "Dissection",
-                    title: "Trace Full HTTP Request Boot & Auth Seam by Hand",
-                    detail: "Start at configureApp() -> CORS/Helmet -> request logger -> auth provider seam (dev stub vs Entra JWT) -> controller -> explicit DTO parser. Diagram every file:line in a notebook without asking AI."
-                  }
-                ]
+                id: "s1-index",
+                badge: "Visual Guide",
+                title: "Use The Index, Luke! (Ch. 1–3 & Keyset Pagination) + PlanetScale B-Tree Visual Guide",
+                url: "https://use-the-index-luke.com/",
+                detail: "Short visual chapters on why OFFSET slows down at 50k rows and how composite B-Tree indexes work."
               },
               {
-                heading: "Surgical Mini-System 01 (Weekend Build)",
-                kind: "system",
-                items: [
-                  {
-                    id: "p1a-sys1",
-                    badge: "Mini-System 01",
-                    title: "Build Zero-Framework node:http API + 100k-Row Streaming CSV + Idempotency Keys",
-                    url: "./projects/01-raw-http-idempotent-api/SPEC.md",
-                    detail: "No Express/NestJS/Zod. Enforce <90 MB RAM backpressure streaming, RFC 9457 errors, token-bucket rate limiter, and concurrent Vitest integration tests."
-                  }
-                ]
+                id: "s1-ts-kysely",
+                badge: "Docs / Bite-Sized",
+                title: "Total TypeScript Free Generics/Narrowing + Kysely Transactions & RFC 9457 JSON Shape",
+                url: "https://kysely.dev/",
+                detail: "Focus only on explicit runtime payload narrowing, Kysely Trx passing, and clean 4xx/5xx error JSON."
               }
             ]
           },
           {
-            id: "p1-m2",
-            title: "Weeks 7–12: PostgreSQL 18 Internals, FORCE RLS & Kysely State Cascades",
-            tokens: ["POSTGRES 18", "FORCE RLS", "EXPLAIN BUFFERS", "KYSELY TRX"],
-            transferTitle: "Day-Job Leverage",
-            transferNote: "Directly mirrors single-database multi-shell architectures: app_user vs owner roles, SECURITY DEFINER pitfalls, single-writer core libraries, and transactional cascades.",
-            clusters: [
+            heading: "30% Manual Spine — Write 100% By Hand (No AI Codegen)",
+            kind: "spine",
+            items: [
               {
-                heading: "Primary Books, Docs & Interactive SQL",
-                kind: "study",
-                items: [
-                  {
-                    id: "p1b-rogov",
-                    badge: "Free Book",
-                    title: "PostgreSQL Internals (Egor Rogov) — Heap Tuples, MVCC, WAL, Locks & B-Tree Scans",
-                    url: "https://postgrespro.com/community/books/internals",
-                    detail: "Understand why dead tuples, lock contention, and sequential vs index scans happen on disk."
-                  },
-                  {
-                    id: "p1b-index",
-                    badge: "Interactive",
-                    title: "Use The Index, Luke! + pgexercises.com",
-                    url: "https://use-the-index-luke.com/",
-                    detail: "Drill composite indexes, partial UNIQUE indexes (WHERE is_primary), CTEs, and keyset pagination."
-                  },
-                  {
-                    id: "p1b-rls-docs",
-                    badge: "Postgres Docs",
-                    title: "PostgreSQL 18 Docs: Ch. 5.9 Row Security Policies + SECURITY DEFINER + Ch. 14 EXPLAIN",
-                    url: "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
-                    detail: "Master ENABLE vs FORCE ROW LEVEL SECURITY, BYPASSRLS risks, and security_invoker views."
-                  },
-                  {
-                    id: "p1b-kysely",
-                    badge: "Docs",
-                    title: "Kysely Official Documentation — Typed Transaction<DB> Propagation & Migrations",
-                    url: "https://kysely.dev/",
-                    detail: "Master schema-qualified table keys, expression builder (eb), and passing Trx as first repo argument."
-                  }
-                ]
+                id: "s1-trace",
+                badge: "20m Work Trace",
+                title: "Trace 1 Work Write Endpoint End-to-End Without Asking Claude",
+                detail: "Follow React submit -> DTO parser -> Kysely Trx write -> cache invalidation by hand in your work repo."
               },
               {
-                heading: "Weekday Morning Work-Repo Dissection Drills (Zero Claude)",
-                kind: "drill",
-                items: [
-                  {
-                    id: "p1b-drill1",
-                    badge: "Dissection",
-                    title: "Compare Owner vs App-Role Query Plans & RLS Policies in psql",
-                    detail: "Run EXPLAIN (ANALYZE, BUFFERS) on a multi-join query under both DB connections. Verify how FORCE RLS + SECURITY DEFINER functions behave for non-admin roles."
-                  },
-                  {
-                    id: "p1b-drill2",
-                    badge: "Dissection",
-                    title: "Map One Multi-Table State-Machine Cascade End-to-End",
-                    detail: "Pick a complex workflow cascade (e.g., signed service agreement or deal stage gate) and list every refusal guard, core mutation, and post-commit job."
-                  }
-                ]
-              },
+                id: "s1-spine-schema",
+                badge: "Manual Spine",
+                title: "Hand-Write BeaconCRM Core Migration, Explicit DTO Parsers & Multi-Table Kysely Trx",
+                url: "./stages/stage-1-work-stack-core/SPEC.md",
+                detail: "Design organizations, persons, partial-unique person_emails, and cursor-paginated deals + EXPLAIN ANALYZE check."
+              }
+            ]
+          },
+          {
+            heading: "70% AI Velocity — Spec First, Generate Plumbing, Audit the Diff",
+            kind: "ai",
+            items: [
               {
-                heading: "Surgical Mini-System 02 (Weekend Build)",
-                kind: "system",
-                items: [
-                  {
-                    id: "p1b-sys2",
-                    badge: "Mini-System 02",
-                    title: "Build Multi-Department Postgres 18 FORCE RLS & Kysely State-Machine Ledger",
-                    url: "./projects/02-postgres-rls-state-ledger/SPEC.md",
-                    detail: "Separate migration_owner vs app_user connections, ESLint-enforced core write boundary, row locking against concurrent moves, and scoping.int.test.ts."
-                  }
-                ]
+                id: "s1-ai-seam",
+                badge: "AI + Diff Audit",
+                title: "Scaffold NestJS Controllers & React Filter Table, Then Harden the React ↔ API Seam",
+                url: "./docs/ai-diff-audit-checklist.md",
+                detail: "Verify URL filter params, AbortController search cancellation, double-click idempotency, and optimistic rollback."
+              }
+            ]
+          },
+          {
+            heading: "Monday-to-Friday Career Win",
+            kind: "win",
+            items: [
+              {
+                id: "s1-win",
+                badge: "Work Win 01",
+                title: "Speed Up 1 Slow Query or Missing Index at Work & Post Before/After EXPLAIN ms in Your PR",
+                detail: "Turns Month 1 study directly into visible engineering authority on your team."
               }
             ]
           }
         ]
       },
       {
-        id: "phase-2",
-        tag: "Phase 02 · Weeks 13–24 (Months 4–6)",
-        title: "Durable Workers, Bi-Directional Syncs & Surgical Docker/Azure Infra",
-        objective: "Master reliable background job execution, webhook verification, OAuth token concurrency, and the exact Docker, CI, and Azure container mechanics an API owner needs—zero Kubernetes bloat.",
-        modules: [
+        id: "stage-2",
+        eyebrow: "Stage 02 · Months 3–4 (Weeks 9–16) · Extend BeaconCRM",
+        title: "Multi-Department FORCE RLS, State-Machine Cascades & Real-DB Tests",
+        tokens: ["FORCE RLS", "APP_USER VS OWNER", "SELECT FOR UPDATE", "VITEST DB"],
+        specUrl: "./stages/stage-2-rls-and-state-cascades/SPEC.md",
+        whySmooth: "Layers authorization and state rules directly onto your working Stage 1 tables—teaching the exact invariants AI silently breaks in multi-shell CRMs.",
+        clusters: [
           {
-            id: "p2-m1",
-            title: "Weeks 13–18: Postgres SKIP LOCKED Queues, Outbox Pattern & Webhook Syncs",
-            tokens: ["SKIP LOCKED", "OUTBOX", "HMAC WEBHOOKS", "OAUTH 2.1"],
-            transferTitle: "Day-Job Leverage",
-            transferNote: "Gives you complete command over mail/calendar/CRM import workers, checkpointed delta sweeps, idempotent retries, and single-flight OAuth token refresh.",
-            clusters: [
+            heading: "Bite-Sized Interactive & Visual Prep",
+            kind: "study",
+            items: [
               {
-                heading: "Primary Books, Essays & Specs",
-                kind: "study",
-                items: [
-                  {
-                    id: "p2a-ddia",
-                    badge: "Book",
-                    title: "Designing Data-Intensive Applications (Kleppmann) — Ch. 1–4, Ch. 7 (Transactions) & Ch. 11",
-                    detail: "Focus on isolation anomalies (lost updates, write skew), at-least-once delivery, and idempotency."
-                  },
-                  {
-                    id: "p2a-brandur",
-                    badge: "Essays",
-                    title: "Brandur Leach — Stripe-like Idempotency Keys & Transactionally Staged Job Drains in Postgres",
-                    url: "https://brandur.org/job-drain",
-                    detail: "Learn why staging jobs inside Postgres beats dual-writing to Redis when transactional consistency matters."
-                  },
-                  {
-                    id: "p2a-oauth",
-                    badge: "Spec",
-                    title: "OAuth 2.1 Consolidated Draft — PKCE, Refresh Rotation & Token Caching",
-                    url: "https://oauth.net/2.1/",
-                    detail: "Understand authorization code + PKCE flows and single-flight refresh token locking."
-                  }
-                ]
+                id: "s2-crunchy",
+                badge: "Browser Postgres",
+                title: "Crunchy Data Interactive Postgres Tutorials (Transactions, Locks & Row-Level Security)",
+                url: "https://www.crunchydata.com/developers/tutorials",
+                detail: "Hands-on live Postgres labs in your browser—zero 500-page DBA textbook slog."
               },
               {
-                heading: "Weekday Morning Work-Repo Dissection Drills (Zero Claude)",
-                kind: "drill",
-                items: [
-                  {
-                    id: "p2a-drill1",
-                    badge: "Dissection",
-                    title: "Audit One External Sync Worker Loop & Single-Process Token Cache",
-                    detail: "Trace how a scheduled worker loop claims work, tracks sync_checkpoints, handles external rate-limits/timeouts, and deduplicates OAuth token refreshes."
-                  }
-                ]
-              },
-              {
-                heading: "Surgical Mini-System 03 — Part 1 (Weekend Build)",
-                kind: "system",
-                items: [
-                  {
-                    id: "p2a-sys3",
-                    badge: "Mini-System 03",
-                    title: "Build Postgres SKIP LOCKED Worker + HMAC Webhook Fortress + Single-Flight OAuth Sync",
-                    url: "./projects/03-durable-worker-webhook-hub/SPEC.md",
-                    detail: "Transactional outbox, jittered exponential backoff, DLQ replay endpoint, constant-time HMAC check, and 25-concurrency single-refresh proof."
-                  }
-                ]
+                id: "s2-rls-doc",
+                badge: "15-Page Read",
+                title: "Postgres 18 Row Security Policies Doc (ENABLE vs FORCE RLS & SECURITY DEFINER)",
+                url: "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+                detail: "Learn why connecting as table owner silently disables RLS policies unless tested as app_user."
               }
             ]
           },
           {
-            id: "p2-m2",
-            title: "Weeks 19–24: App Engineer's Docker, CI Gates, Azure Containers & OpenTelemetry",
-            tokens: ["MULTI-STAGE DOCKER", "GITHUB ACTIONS", "AZURE CONTAINERS", "OPENTELEMETRY"],
-            transferTitle: "Day-Job Leverage",
-            transferNote: "Turns Docker, WSL2 networking, selective monorepo CI gates, Railway staging, and Azure production containers from a black box into a predictable 30-minute workflow.",
-            clusters: [
+            heading: "30% Manual Spine — Write 100% By Hand (No AI Codegen)",
+            kind: "spine",
+            items: [
               {
-                heading: "Primary Guides & Docs",
-                kind: "study",
-                items: [
-                  {
-                    id: "p2b-docker",
-                    badge: "Official Guide",
-                    title: "Docker Multi-Stage Builds + Linux Signals (SIGTERM Graceful Drain in Node)",
-                    url: "https://docs.docker.com/build/building/multi-stage/",
-                    detail: "Build slim non-root pnpm monorepo images, healthchecks, and clean container bridge networking."
-                  },
-                  {
-                    id: "p2b-azure",
-                    badge: "Cloud Docs",
-                    title: "Azure Container Apps Architecture + Postgres Connection Pool Sizing (PgBouncer)",
-                    url: "https://learn.microsoft.com/en-us/azure/container-apps/overview",
-                    detail: "Understand stateless API scaling vs 1-replica stateful services and max_connections math."
-                  },
-                  {
-                    id: "p2b-otel",
-                    badge: "Observability",
-                    title: "OpenTelemetry Node.js + Secret-Redacted Structured JSON Logging",
-                    url: "https://opentelemetry.io/docs/languages/js/getting-started/nodejs/",
-                    detail: "Correlate HTTP requests -> SQL queries -> async worker jobs via trace IDs while scrubbing tokens/PII."
-                  }
-                ]
+                id: "s2-trace",
+                badge: "20m Work Trace",
+                title: "Compare Owner vs App-Role RLS in psql & Diagram 1 Multi-Table State Cascade at Work",
+                detail: "Separate refusal guards (409), single-Trx mutations, and post-commit jobs on paper."
               },
               {
-                heading: "Weekday Morning Work-Repo Dissection Drills (Zero Claude)",
-                kind: "drill",
-                items: [
-                  {
-                    id: "p2b-drill1",
-                    badge: "Dissection",
-                    title: "Read CI Gate Scripts & Container Configs Line-by-Line",
-                    detail: "Trace how CI selects only affected workspace packages for integration tests and how request logs redact sensitive tokens."
-                  }
-                ]
-              },
+                id: "s2-spine-rls",
+                badge: "Manual Spine",
+                title: "Hand-Write Dual DB Roles, FORCE RLS Policies, Locked Deal Cascade & scoping.int.test.ts",
+                url: "./stages/stage-2-rls-and-state-cascades/SPEC.md",
+                detail: "Prove Sales User A gets 0 rows / 404 when querying or patching HR/Support User B's restricted rows."
+              }
+            ]
+          },
+          {
+            heading: "70% AI Velocity — Spec First, Generate Plumbing, Audit the Diff",
+            kind: "ai",
+            items: [
               {
-                heading: "Surgical Mini-System 03 — Part 2 (Infra & Cloud Upgrade)",
-                kind: "system",
-                items: [
-                  {
-                    id: "p2b-sys3-infra",
-                    badge: "Infra Ship",
-                    title: "Containerize Mini-System 03 (<150 MB), Wire GitHub Actions Postgres CI & Deploy to Cloud",
-                    url: "./projects/03-durable-worker-webhook-hub/SPEC.md",
-                    detail: "Ship multi-stage Dockerfile, SIGTERM in-flight job draining, OTel trace propagation, and live staging container."
-                  }
-                ]
+                id: "s2-ai-seed",
+                badge: "AI + Diff Audit",
+                title: "Generate 4-Department Seed Data, Timeline UI & Dev Actor-Switcher Toolbar With AI",
+                detail: "Run the 5-Point Diff Audit on every generated route to ensure zero admin-connection leaks."
+              }
+            ]
+          },
+          {
+            heading: "Monday-to-Friday Career Win & Calm Weekly DSA",
+            kind: "win",
+            items: [
+              {
+                id: "s2-win",
+                badge: "Work Win 02",
+                title: "Add or Tighten 1 Real-DB Permission/Scoping Integration Test on a Work PR",
+                detail: "Plus start 1× 20-min Friday practical DSA problem/week (HashMaps & Sets for contact deduplication)."
               }
             ]
           }
         ]
       },
       {
-        id: "phase-3",
-        tag: "Phase 03 · Weeks 25–34 (Months 7–8.5)",
-        title: "Production AI Backend Engineering & Remote MCP (OAuth 2.1)",
-        objective: "Position yourself to own modern AI backend infrastructure: deterministic guardrails, shadow/suggest/apply confidence gates, cost/eval ledgers, PII masking, and OAuth 2.1 Remote MCP servers.",
-        modules: [
+        id: "stage-3",
+        eyebrow: "Stage 03 · Months 5–6 (Weeks 17–24) · Extend BeaconCRM",
+        title: "Durable Workers, Webhooks & Painless Docker / CI",
+        tokens: ["SKIP LOCKED", "HMAC WEBHOOKS", "OAUTH MUTEX", "SLIM DOCKER"],
+        specUrl: "./stages/stage-3-workers-webhooks-and-docker/SPEC.md",
+        whySmooth: "Adds background jobs and container deployment to BeaconCRM using 2 famous 15-minute essays and 1 short book—turning Docker/Azure from an annoyance into a fast routine.",
+        clusters: [
           {
-            id: "p3-m1",
-            title: "Weeks 25–34: Auditable LLM Pipelines, Evals & OAuth 2.1 MCP Servers",
-            tokens: ["SHADOW / SUGGEST / APPLY", "STRUCTURED OUTPUTS", "EVALS", "MCP OAUTH 2.1"],
-            transferTitle: "Day-Job Leverage",
-            transferNote: "Directly aligns with next-generation B2B AI layers: ai.runs cost/audit tables, non-destructive triage confidence rules, PII masks, and remote OAuth 2.1 MCP doors.",
-            clusters: [
+            heading: "Bite-Sized Visual Essays & Your 1 Book of the Year",
+            kind: "study",
+            items: [
               {
-                heading: "Primary Books & Official Specifications",
-                kind: "study",
-                items: [
-                  {
-                    id: "p3-huyen",
-                    badge: "Book",
-                    title: "AI Engineering (Chip Huyen) — Evals, Guardrails, Structured Outputs & Cost/Latency",
-                    detail: "Treat LLM calls as unreliable external RPCs wrapped in schemas, budgets, and regression benchmarks."
-                  },
-                  {
-                    id: "p3-anthropic",
-                    badge: "Official Guide",
-                    title: "Anthropic Engineering: 'Building Effective Agents' + Structured Outputs & Batch API Docs",
-                    url: "https://www.anthropic.com/research/building-effective-agents",
-                    detail: "Master composable workflows, strict JSON schemas, prompt caching, and error classification."
-                  },
-                  {
-                    id: "p3-mcp",
-                    badge: "Protocol Spec",
-                    title: "Model Context Protocol (MCP) Specification — Streamable HTTP & OAuth 2.1 Authorization",
-                    url: "https://modelcontextprotocol.io/specification",
-                    detail: "Implement /.well-known/oauth-protected-resource, PKCE validation, and user-scoped tool execution."
-                  }
-                ]
+                id: "s3-brandur",
+                badge: "25-Min Read",
+                title: "Brandur Leach: Transactionally Staged Job Drains & Stripe-Like Idempotency in Postgres",
+                url: "https://brandur.org/job-drain",
+                detail: "Explains clearly why staging jobs in Postgres inside the same Trx beats dual-writing to Redis."
               },
               {
-                heading: "Weekday Morning Work-Repo Dissection Drills (Zero Claude)",
-                kind: "drill",
-                items: [
-                  {
-                    id: "p3-drill1",
-                    badge: "Dissection",
-                    title: "Trace AI Run Placement, Confidence Demotion Rules & MCP OAuth Boundaries",
-                    detail: "Verify how restricted content is masked before prompting, why human edits always beat AI actors, and how MCP feature switches isolate scope."
-                  }
-                ]
+                id: "s3-docker-guide",
+                badge: "Official Guide",
+                title: "Docker Multi-Stage Builds + Azure Container Apps Scaling & Postgres Pool Math",
+                url: "https://docs.docker.com/build/building/multi-stage/",
+                detail: "Learn only what an API owner needs: slim images, SIGTERM drain, healthchecks, and max_connections."
               },
               {
-                heading: "Surgical Mini-System 04 (Weekend Build)",
-                kind: "system",
-                items: [
-                  {
-                    id: "p3-sys4",
-                    badge: "Mini-System 04",
-                    title: "Build Shadow/Suggest/Apply Inbox Triage Engine + OAuth 2.1 Remote MCP Server",
-                    url: "./projects/04-ai-triage-and-mcp-server/SPEC.md",
-                    detail: "Includes ai.runs USD ledger, PII redactor, 30-case Vitest golden eval suite, and RLS-enforced OAuth 2.1 MCP tools."
-                  }
-                ]
+                id: "s3-ousterhout",
+                badge: "1 Short Book",
+                title: "A Philosophy of Software Design (John Ousterhout — ~25 Easy Pages / Week)",
+                detail: "Your single book for the year: how to design deep, clean modules instead of shallow pass-through classes."
+              }
+            ]
+          },
+          {
+            heading: "30% Manual Spine — Write 100% By Hand (No AI Codegen)",
+            kind: "spine",
+            items: [
+              {
+                id: "s3-trace",
+                badge: "20m Work Trace",
+                title: "Trace 1 Background Worker Sync Loop, Checkpoints & Token Cache in Your Work Repo",
+                detail: "Verify how retries, external API timeouts, and secret-redacted logs work."
+              },
+              {
+                id: "s3-spine-worker",
+                badge: "Manual Spine",
+                title: "Hand-Write SKIP LOCKED Outbox Worker, HMAC Webhook Guard, Single-Flight OAuth Lock & SIGTERM",
+                url: "./stages/stage-3-workers-webhooks-and-docker/SPEC.md",
+                detail: "Prove with a unit test that 20 concurrent expired-token jobs fire exactly 1 OAuth refresh request."
+              }
+            ]
+          },
+          {
+            heading: "70% AI Velocity — Spec First, Generate Plumbing, Audit the Diff",
+            kind: "ai",
+            items: [
+              {
+                id: "s3-ai-docker",
+                badge: "AI + Diff Audit",
+                title: "Generate <150 MB Multi-Stage Dockerfile, GitHub Actions Postgres CI & Correlation ID Logs",
+                detail: "Inspect layers via 'docker history' and confirm integration tests pass in GitHub Actions."
+              }
+            ]
+          },
+          {
+            heading: "Monday-to-Friday Career Win & Calm Weekly DSA",
+            kind: "win",
+            items: [
+              {
+                id: "s3-win",
+                badge: "Work Win 03",
+                title: "Diagnose & Fix 1 Flaky Sync, Webhook Retry, or CI/Container Issue End-to-End at Work",
+                detail: "Plus 1× 20-min Friday practical DSA problem/week (Queues, Stacks & Sliding Windows)."
               }
             ]
           }
         ]
       },
       {
-        id: "phase-4",
-        tag: "Phase 04 · Weeks 35–48 (Months 9–12)",
-        title: "Go Systems Concurrency, Flagship Capstone & Mid-Level Launch",
-        objective: "Rewire your concurrency and systems instincts with compiled, framework-free Go, ship a dual-runtime flagship Capstone with formal ADRs, and lock in Mid-Level interview readiness.",
-        modules: [
+        id: "stage-4",
+        eyebrow: "Stage 04 · Months 7–8 (Weeks 25–32) · Extend BeaconCRM",
+        title: "Shadow / Suggest / Apply AI Pipelines & OAuth 2.1 Remote MCP",
+        tokens: ["AI.RUNS LEDGER", "CONFIDENCE GATES", "PII MASK", "MCP OAUTH 2.1"],
+        specUrl: "./stages/stage-4-ai-pipelines-and-mcp/SPEC.md",
+        whySmooth: "Plugs auditable AI triage and an OAuth 2.1 MCP server straight into BeaconCRM's Stage 2 RLS and Stage 3 worker—positioning you on high-visibility modern AI backend work.",
+        clusters: [
           {
-            id: "p4-m1",
-            title: "Weeks 35–41: Idiomatic Go Backend Engineering (net/http, Goroutines, pgx & sqlc)",
-            tokens: ["GO 1.23+", "GOROUTINES / CHANNELS", "PGX + SQLC", "GO TEST -RACE"],
-            transferTitle: "Systems Contrast",
-            transferNote: "Go shares Kysely's explicit, zero-magic ethos while teaching true multi-core concurrency, memory allocation discipline, context cancellation, and single-binary deployment.",
-            clusters: [
+            heading: "Bite-Sized Official Engineering Guides",
+            kind: "study",
+            items: [
               {
-                heading: "Primary Books & Interactive TDD",
-                kind: "study",
-                items: [
-                  {
-                    id: "p4a-lgwt",
-                    badge: "Free TDD Book",
-                    title: "Learn Go with Tests (Chris James) — Interfaces, Concurrency, Select, Sync & Context",
-                    url: "https://quii.gitbook.io/learn-go-with-tests",
-                    detail: "Type every test first by hand in your local ~/go workspace."
-                  },
-                  {
-                    id: "p4a-edwards",
-                    badge: "Books",
-                    title: "Alex Edwards — 'Let's Go' & 'Let's Go Further' (Production JSON APIs with Go stdlib)",
-                    url: "https://lets-go-further.alexedwards.net/",
-                    detail: "Master net/http routing, middleware, slog, rate limiting, background worker pools, and graceful shutdown."
-                  },
-                  {
-                    id: "p4a-pgx",
-                    badge: "Tooling",
-                    title: "jackc/pgxpool + sqlc — Type-Safe Raw SQL in Go Without ORMs",
-                    url: "https://sqlc.dev/",
-                    detail: "Generate strict Go structs from SQL queries and manage connection pools with context deadlines."
-                  }
-                ]
+                id: "s4-anthropic",
+                badge: "20-Min Essay",
+                title: "Anthropic: 'Building Effective Agents' + Structured JSON Schema Outputs Docs",
+                url: "https://www.anthropic.com/research/building-effective-agents",
+                detail: "Why simple, deterministic workflows + strict schemas beat unpredictable autonomous agent loops."
               },
               {
-                heading: "Surgical Mini-System 05 (Weekend Build)",
-                kind: "system",
-                items: [
-                  {
-                    id: "p4a-sys5",
-                    badge: "Mini-System 05",
-                    title: "Build High-Throughput Go Webhook Ingestion & Bounded Worker-Pool Sync Gateway",
-                    url: "./projects/05-go-concurrent-sync-gateway/SPEC.md",
-                    detail: "Framework-free net/http + pgxpool, backpressure 503 shedding, SIGTERM drain, zero races under 'go test -race', and k6 latency ADR."
-                  }
-                ]
+                id: "s4-mcp",
+                badge: "Protocol Spec",
+                title: "Model Context Protocol (MCP) Streamable HTTP & OAuth 2.1 + PKCE Authorization Spec",
+                url: "https://modelcontextprotocol.io/specification",
+                detail: "Understand protected-resource metadata, PKCE token checks, and user-scoped tool calls."
               }
             ]
           },
           {
-            id: "p4-m2",
-            title: "Weeks 42–48: Flagship Capstone (BeaconOS), Deep Modules & Mid-Level Interviews",
-            tokens: ["BEACON-OS CAPSTONE", "3 ADRS", "NEETCODE 75", "SYSTEM DESIGN"],
-            transferTitle: "Career Inflection Point",
-            transferNote: "At ~18–19 months YOE, you hold both deep internal ownership of hard subsystems at work AND an externally verifiable production portfolio + sharp unassisted interview skills.",
-            clusters: [
+            heading: "30% Manual Spine — Write 100% By Hand (No AI Codegen)",
+            kind: "spine",
+            items: [
               {
-                heading: "Architecture Craft & Interview Readiness",
-                kind: "study",
-                items: [
-                  {
-                    id: "p4b-ousterhout",
-                    badge: "Book",
-                    title: "A Philosophy of Software Design (John Ousterhout) — Deep Modules & Complexity Control",
-                    detail: "Learn to design narrow, powerful interfaces that hide internal complexity cleanly."
-                  },
-                  {
-                    id: "p4b-neetcode",
-                    badge: "DSA (Monk Mode)",
-                    title: "NeetCode 75 Solved Unassisted in TypeScript or Go (2–3 Problems / Week)",
-                    url: "https://neetcode.io/",
-                    detail: "Focus on HashMaps, Sliding Window, Two Pointers, Trees, Graph BFS/DFS, and Priority Queues."
-                  },
-                  {
-                    id: "p4b-sysdesign",
-                    badge: "System Design",
-                    title: "System Design Primer + Mock Whiteboarding of Multi-Tenant SaaS, Queues & AI Triage",
-                    url: "https://github.com/donnemartin/system-design-primer",
-                    detail: "Practice articulating trade-offs from systems you actually built and benchmarked."
-                  }
-                ]
+                id: "s4-trace",
+                badge: "20m Work Trace",
+                title: "Audit AI Run Cost/Confidence Tables & MCP RLS Scoping in Your Work Repo",
+                detail: "Verify why AI actors never overwrite human-edited fields and how PII is masked before prompting."
               },
               {
-                heading: "Flagship Production Capstone 06",
-                kind: "system",
-                items: [
-                  {
-                    id: "p4b-sys6",
-                    badge: "Flagship Capstone",
-                    title: "Ship BeaconOS: NestJS/Kysely + Go Worker + Postgres 18 FORCE RLS + AI Triage + OAuth 2.1 MCP",
-                    url: "./projects/06-capstone-beacon-os/SPEC.md",
-                    detail: "Live containerized deployment on Azure Container Apps / VPS, OpenTelemetry traces across TS <-> Go, full integration suite, and 3 published ADRs."
-                  }
-                ]
+                id: "s4-spine-ai",
+                badge: "Manual Spine",
+                title: "Hand-Write ai.runs Ledger, off/shadow/suggest/apply Guards, PII Masker & RLS MCP Wrapper",
+                url: "./stages/stage-4-ai-pipelines-and-mcp/SPEC.md",
+                detail: "Guarantee every MCP tool executes inside withActorTrx() under the caller's app_user RLS policy."
+              }
+            ]
+          },
+          {
+            heading: "70% AI Velocity — Spec First, Generate Plumbing, Audit the Diff",
+            kind: "ai",
+            items: [
+              {
+                id: "s4-ai-evals",
+                badge: "AI + Diff Audit",
+                title: "Expand 5 Hand-Written Edge Cases Into a 25-Case Vitest Eval Suite + React Suggestion Chips",
+                detail: "Scaffold MCP transport & Accept/Dismiss UI chips with AI, then audit every permission switch."
+              }
+            ]
+          },
+          {
+            heading: "Monday-to-Friday Career Win & Calm Weekly DSA",
+            kind: "win",
+            items: [
+              {
+                id: "s4-win",
+                badge: "Work Win 04",
+                title: "Ship 1 Production AI Safeguard, Eval Test, Cost Guardrail, or MCP Enhancement at Work",
+                detail: "Plus 1× 20-min Friday practical DSA problem/week (Trees & Graph BFS/DFS for thread/org hierarchies)."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "stage-5",
+        eyebrow: "Stage 05 · Months 9–11 (Weeks 33–44) · Polyglot Contrast",
+        title: "Go High-Concurrency Ingest Sidecar (Same Postgres DB)",
+        tokens: ["GO NET/HTTP", "GOROUTINES", "PGXPOOL + SQLC", "GO TEST -RACE"],
+        specUrl: "./stages/stage-5-go-concurrency-sidecar/SPEC.md",
+        whySmooth: "No 900-page Go book grind: learn Go syntax via interactive examples + 5 TDD chapters, then add 1 small, blazing-fast webhook ingestion sidecar to BeaconCRM.",
+        clusters: [
+          {
+            heading: "Digestible Hands-On Go Sprint",
+            kind: "study",
+            items: [
+              {
+                id: "s5-gobyex",
+                badge: "Interactive",
+                title: "Go by Example + 5 Targeted Chapters of 'Learn Go with Tests' (Interfaces, Concurrency, Context, HTTP)",
+                url: "https://quii.gitbook.io/learn-go-with-tests",
+                detail: "Practice in ~/go until pointers, slices, channels, select, and explicit error values feel crisp."
+              },
+              {
+                id: "s5-sqlc",
+                badge: "Quickstart",
+                title: "jackc/pgxpool + sqlc Quickstart (Kysely-Style Type-Safe Raw SQL in Go)",
+                url: "https://sqlc.dev/",
+                detail: "Zero ORM magic—compile SQL queries directly into strict Go structs."
+              }
+            ]
+          },
+          {
+            heading: "Manual Spine — Write Your Core Go Sidecar By Hand",
+            kind: "spine",
+            items: [
+              {
+                id: "s5-spine-go",
+                badge: "Manual Spine",
+                title: "Hand-Write Go net/http Ingestor, Bounded Worker Pool (503 Shedding) & Pass 'go test -race'",
+                url: "./stages/stage-5-go-concurrency-sidecar/SPEC.md",
+                detail: "Write into BeaconCRM's Postgres events table with context timeouts and WaitGroup SIGTERM drain."
+              }
+            ]
+          },
+          {
+            heading: "AI Velocity — Benchmark & Containerize",
+            kind: "ai",
+            items: [
+              {
+                id: "s5-ai-k6",
+                badge: "AI + Diff Audit",
+                title: "Generate <25 MB Go Multi-Stage Dockerfile & k6 Burst Load Script Comparing Throughput/RAM",
+                detail: "Add services/go-ingest to BeaconCRM's docker-compose.yml and CI workflow."
+              }
+            ]
+          },
+          {
+            heading: "Monday-to-Friday Career Win",
+            kind: "win",
+            items: [
+              {
+                id: "s5-win",
+                badge: "Work Win 05",
+                title: "Audit TypeScript Services at Work for Unbounded Promise.all Fan-Outs or Missing Timeouts",
+                detail: "Apply Go's bounded concurrency and explicit cancellation discipline to your team's Node APIs."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "stage-6",
+        eyebrow: "Stage 06 · Month 12 (Weeks 45–48) · Career Inflection Point",
+        title: "Live Cloud Deployment, 3 ADRs & Calm Mid-Level Launch",
+        tokens: ["AZURE / CLOUD SHIP", "3 ADRS", "SYSTEM DESIGN", "PROMOTION / INTERVIEWS"],
+        specUrl: "./stages/stage-6-ship-adrs-and-interview-ready/SPEC.md",
+        whySmooth: "Because you built BeaconCRM incrementally from Month 1 and solved 1 practical DSA problem each Friday, Month 12 has zero panic—just deployment, storytelling, and leverage.",
+        clusters: [
+          {
+            heading: "Manual Spine — Architecture Ownership & Storytelling",
+            kind: "spine",
+            items: [
+              {
+                id: "s6-ship",
+                badge: "Cloud Ship",
+                title: "Deploy Unified BeaconCRM (NestJS + React + Go Sidecar + Postgres RLS) Live to Cloud",
+                url: "./stages/stage-6-ship-adrs-and-interview-ready/SPEC.md",
+                detail: "Verify live /health endpoints, non-owner app_user RLS enforcement, and structured trace logs."
+              },
+              {
+                id: "s6-adrs",
+                badge: "3 ADRs",
+                title: "Write 3 Crisp 1-Page ADRs (FORCE RLS Boundary, SKIP LOCKED Outbox, AI Confidence Gates)",
+                url: "./docs/adr/000-template.md",
+                detail: "Proves Mid/Senior decision-making clarity to hiring managers in 3 minutes of reading."
+              }
+            ]
+          },
+          {
+            heading: "Career & Interview Execution",
+            kind: "win",
+            items: [
+              {
+                id: "s6-whiteboard",
+                badge: "Career Launch",
+                title: "25-Min Blank-Canvas System Design Walkthrough + 1-Page Quantified Engineering Resume",
+                url: "https://github.com/donnemartin/system-design-primer",
+                detail: "Combine your 5 documented Work Wins + live dual-runtime BeaconCRM architecture for internal promotion or external Mid-Level offers."
               }
             ]
           }
@@ -1582,15 +1622,17 @@
     ];
 
     const KEYS = {
-      DONE: "monk_backend_done_v1",
-      PILLARS: "monk_backend_pillars_v1",
-      THEME: "monk_backend_theme_v1",
-      MINUTES: "monk_backend_minutes_v1"
+      DONE: "spine_ai_v2_done",
+      PILLARS: "spine_ai_v2_pillars",
+      THEME: "spine_ai_v2_theme",
+      MINUTES: "spine_ai_v2_minutes",
+      PRS: "spine_ai_v2_audited_prs"
     };
 
     let doneState = {};
     let pillarsState = structuredClone(INITIAL_PILLARS);
     let loggedMinutes = 0;
+    let auditedPrs = 0;
     let filterMode = "all";
     let searchTerm = "";
 
@@ -1614,6 +1656,11 @@
       } catch (e) {}
 
       try {
+        const pr = Number(localStorage.getItem(KEYS.PRS));
+        if (!Number.isNaN(pr) && pr >= 0) auditedPrs = pr;
+      } catch (e) {}
+
+      try {
         const t = localStorage.getItem(KEYS.THEME);
         if (t === "obsidian" || t === "studio") {
           document.documentElement.setAttribute("data-theme", t);
@@ -1627,6 +1674,7 @@
         localStorage.setItem(KEYS.DONE, JSON.stringify(doneState));
         localStorage.setItem(KEYS.PILLARS, JSON.stringify(pillarsState));
         localStorage.setItem(KEYS.MINUTES, String(loggedMinutes));
+        localStorage.setItem(KEYS.PRS, String(auditedPrs));
       } catch (e) {}
     }
 
@@ -1666,20 +1714,23 @@
         .join("");
     }
 
-    function renderFocusMinutes() {
+    function renderFocusAndPrStats() {
       const hrs = (loggedMinutes / 60).toFixed(1);
       document.getElementById("loggedFocusReadout").textContent =
-        loggedMinutes >= 60 ? `${hrs}h Monk Mode logged` : `${loggedMinutes}m Monk Mode logged`;
+        loggedMinutes >= 60 ? `${hrs}h spine focus` : `${loggedMinutes}m spine focus`;
+      document.getElementById("auditedPrCountText").textContent =
+        `${auditedPrs} AI PR${auditedPrs === 1 ? "" : "s"} Audited`;
     }
 
-    function itemMatches(item, kind, modContext) {
+    function itemMatches(item, kind, stageContext) {
       const checked = Boolean(doneState[item.id]);
       if (filterMode === "todo" && checked) return false;
-      if (filterMode === "drill" && kind !== "drill") return false;
-      if (filterMode === "system" && kind !== "system") return false;
+      if (filterMode === "spine" && kind !== "spine") return false;
+      if (filterMode === "ai" && kind !== "ai") return false;
+      if (filterMode === "win" && kind !== "win") return false;
 
       if (searchTerm) {
-        const hay = `${item.title} ${item.detail || ""} ${item.badge} ${modContext}`.toLowerCase();
+        const hay = `${item.title} ${item.detail || ""} ${item.badge} ${stageContext}`.toLowerCase();
         if (!hay.includes(searchTerm)) return false;
       }
       return true;
@@ -1690,105 +1741,104 @@
       let out = "";
       let shownItems = 0;
 
-      ROADMAP.forEach((phase) => {
-        let modsHtml = "";
+      STAGES.forEach((stage) => {
+        const stageContext = `${stage.title} ${stage.tokens.join(" ")} ${stage.whySmooth}`;
+        let clustersHtml = "";
+        let sTotal = 0;
+        let sDone = 0;
+        let sShown = 0;
 
-        phase.modules.forEach((mod) => {
-          const modContext = `${mod.title} ${mod.tokens.join(" ")} ${mod.transferNote}`;
-          let clustersHtml = "";
-          let modTotal = 0;
-          let modDone = 0;
-          let modShown = 0;
+        stage.clusters.forEach((cluster) => {
+          let rowsHtml = "";
+          cluster.items.forEach((item) => {
+            sTotal++;
+            const isDone = Boolean(doneState[item.id]);
+            if (isDone) sDone++;
 
-          mod.clusters.forEach((cluster) => {
-            let rowsHtml = "";
-            cluster.items.forEach((item) => {
-              modTotal++;
-              const isDone = Boolean(doneState[item.id]);
-              if (isDone) modDone++;
+            if (!itemMatches(item, cluster.kind, stageContext)) return;
+            sShown++;
+            shownItems++;
 
-              if (!itemMatches(item, cluster.kind, modContext)) return;
-              modShown++;
-              shownItems++;
+            const titleMarkup = item.url
+              ? `<a href="${esc(item.url)}" target="_blank" rel="noopener" class="task-title">${esc(item.title)}</a>`
+              : `<span class="task-title">${esc(item.title)}</span>`;
 
-              const titleMarkup = item.url
-                ? `<a href="${esc(item.url)}" target="_blank" rel="noopener" class="task-title">${esc(item.title)}</a>`
-                : `<span class="task-title">${esc(item.title)}</span>`;
+            const kindClass =
+              cluster.kind === "spine"
+                ? "kind-spine"
+                : cluster.kind === "ai"
+                ? "kind-ai"
+                : cluster.kind === "win"
+                ? "kind-win"
+                : "";
 
-              const kindClass =
-                cluster.kind === "drill" ? "kind-drill" : cluster.kind === "system" ? "kind-system" : "";
-
-              rowsHtml += `
-                <li class="task-row ${kindClass} ${isDone ? "is-completed" : ""}">
-                  <input
-                    type="checkbox"
-                    class="task-check"
-                    id="task-${esc(item.id)}"
-                    data-task-id="${esc(item.id)}"
-                    ${isDone ? "checked" : ""}
-                    aria-label="Mark ${esc(item.title)} completed"
-                  />
-                  <label for="task-${esc(item.id)}" class="task-body">
-                    ${titleMarkup}
-                    <span class="task-kind-pill">${esc(item.badge)}</span>
-                    ${item.detail ? `<div class="task-detail">${esc(item.detail)}</div>` : ""}
-                  </label>
-                </li>
-              `;
-            });
-
-            if (rowsHtml) {
-              const headClass =
-                cluster.kind === "drill" ? "is-drill" : cluster.kind === "system" ? "is-system" : "";
-              clustersHtml += `
-                <div>
-                  <h4 class="cluster-heading ${headClass}">${esc(cluster.heading)}</h4>
-                  <ul class="task-list">${rowsHtml}</ul>
-                </div>
-              `;
-            }
+            rowsHtml += `
+              <li class="task-row ${kindClass} ${isDone ? "is-completed" : ""}">
+                <input
+                  type="checkbox"
+                  class="task-check"
+                  id="task-${esc(item.id)}"
+                  data-task-id="${esc(item.id)}"
+                  ${isDone ? "checked" : ""}
+                  aria-label="Mark ${esc(item.title)} completed"
+                />
+                <label for="task-${esc(item.id)}" class="task-body">
+                  ${titleMarkup}
+                  <span class="task-kind-pill">${esc(item.badge)}</span>
+                  ${item.detail ? `<div class="task-detail">${esc(item.detail)}</div>` : ""}
+                </label>
+              </li>
+            `;
           });
 
-          if (modShown > 0) {
-            const tokensHtml = mod.tokens.map((t) => `<span class="tech-token">${esc(t)}</span>`).join("");
-            modsHtml += `
-              <article class="module-unit" data-collapsed="false" id="${esc(mod.id)}">
-                <button type="button" class="module-header-btn" aria-expanded="true">
-                  <div class="module-title-wrap">
-                    <h3 class="module-title">${esc(mod.title)}</h3>
-                    <div class="token-row">${tokensHtml}</div>
-                  </div>
-                  <div class="module-meta-right">
-                    <span data-mod-count="${esc(mod.id)}">${modDone}/${modTotal}</span>
-                    <span class="fold-arrow" aria-hidden="true">▾</span>
-                  </div>
-                </button>
-                <div class="module-collapse">
-                  <div class="module-collapse-inner">
-                    <div class="module-spread">
-                      <div class="transfer-brief">
-                        <span class="transfer-label">${esc(mod.transferTitle)}</span>
-                        ${esc(mod.transferNote)}
-                      </div>
-                      <div class="task-clusters">${clustersHtml}</div>
-                    </div>
-                  </div>
-                </div>
-              </article>
+          if (rowsHtml) {
+            const headClass =
+              cluster.kind === "spine"
+                ? "is-spine"
+                : cluster.kind === "ai"
+                ? "is-ai"
+                : cluster.kind === "win"
+                ? "is-win"
+                : "";
+            clustersHtml += `
+              <div>
+                <h4 class="cluster-heading ${headClass}">${esc(cluster.heading)}</h4>
+                <ul class="task-list">${rowsHtml}</ul>
+              </div>
             `;
           }
         });
 
-        if (modsHtml) {
+        if (sShown > 0) {
+          const tokensHtml = stage.tokens.map((t) => `<span class="tech-token">${esc(t)}</span>`).join("");
           out += `
-            <section class="phase-section" id="${esc(phase.id)}">
-              <div class="phase-banner">
-                <span class="phase-tag">${esc(phase.tag)}</span>
-                <h2 class="phase-heading">${esc(phase.title)}</h2>
-                <p class="phase-objective">${esc(phase.objective)}</p>
+            <article class="stage-unit" data-collapsed="false" id="${esc(stage.id)}">
+              <button type="button" class="stage-header-btn" aria-expanded="true">
+                <div>
+                  <span class="stage-eyebrow">${esc(stage.eyebrow)}</span>
+                  <h2 class="stage-title">${esc(stage.title)}</h2>
+                  <div class="token-row">${tokensHtml}</div>
+                </div>
+                <div class="stage-meta-right">
+                  <span data-stage-count="${esc(stage.id)}">${sDone}/${sTotal}</span>
+                  <span class="fold-arrow" aria-hidden="true">▾</span>
+                </div>
+              </button>
+              <div class="stage-collapse">
+                <div class="stage-collapse-inner">
+                  <div class="stage-spread">
+                    <div class="transfer-col">
+                      <div class="transfer-brief">
+                        <span class="transfer-label">Why Zero Cliff Here</span>
+                        ${esc(stage.whySmooth)}
+                      </div>
+                      <a class="spec-link-box" href="${esc(stage.specUrl)}" target="_blank" rel="noopener">Open Full Stage SPEC.md →</a>
+                    </div>
+                    <div class="task-clusters">${clustersHtml}</div>
+                  </div>
+                </div>
               </div>
-              ${modsHtml}
-            </section>
+            </article>
           `;
         }
       });
@@ -1802,29 +1852,23 @@
       let grandTotal = 0;
       let grandDone = 0;
 
-      ROADMAP.forEach((phase) => {
-        let pTotal = 0;
-        let pDone = 0;
-        phase.modules.forEach((mod) => {
-          let mTotal = 0;
-          let mDone = 0;
-          mod.clusters.forEach((c) => {
-            c.items.forEach((it) => {
-              grandTotal++;
-              pTotal++;
-              mTotal++;
-              if (doneState[it.id]) {
-                grandDone++;
-                pDone++;
-                mDone++;
-              }
-            });
+      STAGES.forEach((stage) => {
+        let sTotal = 0;
+        let sDone = 0;
+        stage.clusters.forEach((c) => {
+          c.items.forEach((it) => {
+            grandTotal++;
+            sTotal++;
+            if (doneState[it.id]) {
+              grandDone++;
+              sDone++;
+            }
           });
-          const modBadge = document.querySelector(`[data-mod-count="${mod.id}"]`);
-          if (modBadge) modBadge.textContent = `${mDone}/${mTotal}`;
         });
-        const navBadge = document.querySelector(`[data-nav-count="${phase.id}"]`);
-        if (navBadge) navBadge.textContent = `${pDone}/${pTotal}`;
+        const stageBadge = document.querySelector(`[data-stage-count="${stage.id}"]`);
+        if (stageBadge) stageBadge.textContent = `${sDone}/${sTotal}`;
+        const navBadge = document.querySelector(`[data-nav-count="${stage.id}"]`);
+        if (navBadge) navBadge.textContent = `${sDone}/${sTotal}`;
       });
 
       const pct = grandTotal > 0 ? Math.round((grandDone / grandTotal) * 100) : 0;
@@ -1832,8 +1876,34 @@
       document.getElementById("overallFill").style.width = `${pct}%`;
       document.getElementById("overallBar").setAttribute("aria-valuenow", String(pct));
       document.getElementById("overallCountText").textContent =
-        `${grandDone} of ${grandTotal} deliverables, drills & mini-systems completed.`;
+        `${grandDone} of ${grandTotal} progressive steps completed.`;
     }
+
+    // Daily 5-Point AI PR Diff Gate
+    document.getElementById("prGateGrid").addEventListener("change", (e) => {
+      const chk = e.target;
+      if (chk && chk.classList.contains("pr-gate-chk")) {
+        const lbl = chk.closest(".pr-gate-item");
+        if (lbl) lbl.classList.toggle("is-checked", chk.checked);
+      }
+    });
+
+    document.getElementById("logPrAuditBtn").addEventListener("click", () => {
+      const boxes = [...document.querySelectorAll(".pr-gate-chk")];
+      const allChecked = boxes.every((b) => b.checked);
+      if (!allChecked) {
+        alert("Verify all 5 diff audit gates before logging the PR!");
+        return;
+      }
+      auditedPrs++;
+      persistStorage();
+      renderFocusAndPrStats();
+      boxes.forEach((b) => {
+        b.checked = false;
+        const lbl = b.closest(".pr-gate-item");
+        if (lbl) lbl.classList.remove("is-checked");
+      });
+    });
 
     // Checkboxes & Accordion Delegation
     document.getElementById("streamContainer").addEventListener("change", (e) => {
@@ -1853,23 +1923,22 @@
     });
 
     document.getElementById("streamContainer").addEventListener("click", (e) => {
-      const btn = e.target.closest(".module-header-btn");
+      const btn = e.target.closest(".stage-header-btn");
       if (!btn) return;
-      const unit = btn.closest(".module-unit");
+      const unit = btn.closest(".stage-unit");
       const collapsed = unit.getAttribute("data-collapsed") === "true";
       unit.setAttribute("data-collapsed", collapsed ? "false" : "true");
       btn.setAttribute("aria-expanded", collapsed ? "true" : "false");
     });
 
-    // Pillar Rating Steppers
+    // Pillar Steppers
     document.getElementById("pillarsGrid").addEventListener("click", (e) => {
       const btn = e.target.closest(".step-btn");
       if (!btn) return;
       const idx = Number(btn.getAttribute("data-pillar-idx"));
       const delta = Number(btn.getAttribute("data-delta"));
       if (!pillarsState[idx]) return;
-      const next = Math.max(1.0, Math.min(5.0, pillarsState[idx].score + delta));
-      pillarsState[idx].score = next;
+      pillarsState[idx].score = Math.max(1.0, Math.min(5.0, pillarsState[idx].score + delta));
       persistStorage();
       renderPillars();
     });
@@ -1904,9 +1973,9 @@
     let foldedAll = false;
     document.getElementById("foldAllBtn").addEventListener("click", (e) => {
       foldedAll = !foldedAll;
-      document.querySelectorAll(".module-unit").forEach((u) => {
+      document.querySelectorAll(".stage-unit").forEach((u) => {
         u.setAttribute("data-collapsed", foldedAll ? "true" : "false");
-        const b = u.querySelector(".module-header-btn");
+        const b = u.querySelector(".stage-header-btn");
         if (b) b.setAttribute("aria-expanded", foldedAll ? "false" : "true");
       });
       e.currentTarget.textContent = foldedAll ? "Expand All" : "Collapse All";
@@ -1926,7 +1995,7 @@
     // Print
     document.getElementById("printPageBtn").addEventListener("click", () => window.print());
 
-    // Monk-Mode Sprint Timer
+    // Manual Spine Focus Timer
     const BASE_TITLE = document.title;
     let timerInterval = null;
     let remainingSec = 45 * 60;
@@ -1942,8 +2011,8 @@
       document.getElementById("timerDisplay").textContent = formatClock(remainingSec);
       document.getElementById("timerCluster").classList.toggle("is-running", running);
       document.getElementById("monkBanner").classList.toggle("is-active", running);
-      document.getElementById("timerStartBtn").textContent = running ? "Pause" : "Start Sprint";
-      document.title = running ? `[${formatClock(remainingSec)} MONK] ${BASE_TITLE}` : BASE_TITLE;
+      document.getElementById("timerStartBtn").textContent = running ? "Pause" : "Start Focus";
+      document.title = running ? `[${formatClock(remainingSec)} SPINE] ${BASE_TITLE}` : BASE_TITLE;
     }
 
     document.getElementById("timerPreset").addEventListener("change", (e) => {
@@ -1969,14 +2038,14 @@
         if (remainingSec > 0 && remainingSec % 60 === 0) {
           loggedMinutes++;
           persistStorage();
-          renderFocusMinutes();
+          renderFocusAndPrStats();
         }
         if (remainingSec <= 0) {
           clearInterval(timerInterval);
           timerInterval = null;
           loggedMinutes++;
           persistStorage();
-          renderFocusMinutes();
+          renderFocusAndPrStats();
           remainingSec = activePresetMin * 60;
           updateTimerUI(false);
           document.getElementById("timerDisplay").textContent = "DONE";
@@ -1999,11 +2068,12 @@
     document.getElementById("backupBtn").addEventListener("click", () => {
       const data = JSON.stringify(
         {
-          version: 1,
+          version: 2,
           exportedAt: new Date().toISOString(),
           done: doneState,
           pillars: pillarsState,
-          loggedMinutes
+          loggedMinutes,
+          auditedPrs
         },
         null,
         2
@@ -2012,7 +2082,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "monk-backend-progress.json";
+      a.download = "spine-ai-roadmap-v2-progress.json";
       a.click();
       URL.revokeObjectURL(url);
     });
@@ -2032,12 +2102,11 @@
           if (parsed && Array.isArray(parsed.pillars) && parsed.pillars.length === 4) {
             pillarsState = parsed.pillars;
           }
-          if (parsed && typeof parsed.loggedMinutes === "number") {
-            loggedMinutes = parsed.loggedMinutes;
-          }
+          if (parsed && typeof parsed.loggedMinutes === "number") loggedMinutes = parsed.loggedMinutes;
+          if (parsed && typeof parsed.auditedPrs === "number") auditedPrs = parsed.auditedPrs;
           persistStorage();
           renderPillars();
-          renderFocusMinutes();
+          renderFocusAndPrStats();
           renderStream();
         } catch (err) {
           alert("Invalid backup JSON file.");
@@ -2049,20 +2118,21 @@
 
     // Reset All
     document.getElementById("wipeProgressBtn").addEventListener("click", () => {
-      if (confirm("Reset all checked tasks, pillar scores, and logged Monk-Mode minutes?")) {
+      if (confirm("Reset all checked stages, pillar scores, audited PRs, and focus minutes?")) {
         doneState = {};
         pillarsState = structuredClone(INITIAL_PILLARS);
         loggedMinutes = 0;
+        auditedPrs = 0;
         persistStorage();
         renderPillars();
-        renderFocusMinutes();
+        renderFocusAndPrStats();
         renderStream();
       }
     });
 
     loadStorage();
     renderPillars();
-    renderFocusMinutes();
+    renderFocusAndPrStats();
     renderStream();
   </script>
 </body>
