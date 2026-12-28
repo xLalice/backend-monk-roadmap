@@ -1,0 +1,17 @@
+{
+  "name": "SPINEFORGE // Backend Monk Playbook",
+  "short_name": "Spineforge",
+  "description": "Tactical Backend & Systems Engineering Roguelike: 30% Manual Spine, 70% AI Velocity.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#131920",
+  "theme_color": "#131920",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

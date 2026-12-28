@@ -23,6 +23,12 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Node 22 & Run Automated Game Verification
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify Unit & E2E Suite
+        run: node --test tests/spineforge.test.js
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

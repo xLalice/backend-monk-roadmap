@@ -3,7 +3,7 @@
 > **Profile:** Junior Web & App Developer (7 Months YOE) → **Mid-Level Backend & Product Systems Engineer (18–20 Months YOE)**  
 > **Core Work Stack (Months 1–8):** TypeScript · NestJS · Kysely · PostgreSQL 18 (`FORCE RLS`) · React ↔ API Seam · Docker/Azure · Production AI & OAuth 2.1 MCP  
 > **Systems Contrast Sidecar (Months 9–11):** Go (`net/http`, Goroutines/Channels, `pgxpool`/`sqlc`)  
-> **Interactive Command Center:** Open [`index.html`](./index.html) locally or on GitHub Pages to run focus sprints, audit AI PR diffs, and track all 6 progressive stages.
+> **Interactive Command Center (`SPINEFORGE v3`):** Open [`index.html`](./index.html) locally or on live static deployments to play the **AI PR Diff Saboteur Arena (18 PRs)**, clear **6 Multi-Phase `SEV-1` Boss Raids**, draft **Monk Sprint Modifier Contracts**, balance your **30/70 Equilibrium Reactor**, and auto-export your **Mid-Level Promotion Brag-Doc (`.md`)**.
 
 ---
 
@@ -133,8 +133,15 @@ flowchart LR
 
 ```text
 backend-monk-roadmap/
-├── index.html                                              # Interactive v2 Command Center, Timer & AI Diff Auditor
-├── README.md                                               # Complete v2 Roadmap (Manual Spine, AI Velocity)
+├── index.html                                              # SPINEFORGE v3 Flight-Deck Roguelike & Playbook
+├── styles/spineforge.css                                   # OKLCH Obsidian Flight-Manual & Studio Light UI
+├── scripts/
+│   ├── scenarios.js                                        # 6 Stages, 18 Saboteur PR Diffs, 6 Boss Raids, 8 Sprint Cards
+│   ├── engine.js                                           # Deterministic 30/70 Reactor, XP/Ranks & Brag-Doc Generator
+│   ├── audio.js                                            # Procedural Web Audio Tactical Synthesizer
+│   └── ui.js                                               # Interactive Cockpit, Topology Map & Spec Drawer
+├── tests/spineforge.test.js                                # Automated Node Unit + E2E UI Verification Suite
+├── README.md                                               # Complete Roadmap (Manual Spine, AI Velocity)
 ├── docs/
 │   ├── ai-diff-audit-checklist.md                          # Daily 5-point gate for reviewing AI-generated PRs
 │   └── adr/

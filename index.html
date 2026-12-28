@@ -3,2137 +3,380 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Manual Spine · AI Velocity — Backend &amp; Systems Playbook (v2)</title>
-  <meta name="description" content="v2 AI-Era Backend & T-Shaped Systems Roadmap: 30% Manual Spine + 70% AI Velocity across NestJS, Kysely, PostgreSQL 18 FORCE RLS, React Seam, Workers, AI/MCP, and Go." />
+  <title>SPINEFORGE // Manual Spine · AI Velocity — Backend Systems Roguelike</title>
+  <meta name="description" content="Tactical Systems Engineering Roguelike & Backend Monk Playbook: 30% Manual Spine + 70% AI Velocity across NestJS, Kysely, PostgreSQL 18 FORCE RLS, React Seam, Workers, OAuth 2.1 MCP, and Go." />
+  <meta name="theme-color" content="#0d1117" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Fira+Code:wght@400;500;600&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --space-2xs: 0.25rem;
-      --space-xs: 0.5rem;
-      --space-sm: 0.75rem;
-      --space-md: 1rem;
-      --space-lg: 1.5rem;
-      --space-xl: 2rem;
-      --space-2xl: 3rem;
-      --space-3xl: 4rem;
-      --space-4xl: 6rem;
-
-      --font-display: 'Archivo', sans-serif;
-      --font-body: 'Public Sans', sans-serif;
-      --font-mono: 'Fira Code', monospace;
-
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-
-      /* Obsidian Flight-Manual Dark (OKLCH mineral slate + amber signal + jade) */
-      --bg-canvas: oklch(0.165 0.013 236);
-      --bg-panel: oklch(0.204 0.015 236);
-      --bg-elevated: oklch(0.242 0.017 236);
-      --bg-spine-tint: oklch(0.248 0.038 74);
-      --bg-ai-tint: oklch(0.236 0.032 218);
-      --bg-win-tint: oklch(0.242 0.036 145);
-      --bg-done-tint: oklch(0.235 0.034 162);
-
-      --ink-primary: oklch(0.935 0.008 86);
-      --ink-secondary: oklch(0.768 0.013 236);
-      --ink-muted: oklch(0.618 0.014 236);
-
-      --line-subtle: oklch(0.295 0.018 236);
-      --line-strong: oklch(0.445 0.022 236);
-
-      --signal: oklch(0.775 0.146 74);
-      --signal-hover: oklch(0.83 0.135 76);
-      --signal-on: oklch(0.17 0.016 236);
-
-      --ai-accent: oklch(0.76 0.095 218);
-      --done-accent: oklch(0.725 0.125 162);
-
-      --badge-bg: oklch(0.275 0.02 236);
-      --badge-ink: oklch(0.90 0.01 86);
-    }
-
-    html[data-theme="studio"] {
-      --bg-canvas: oklch(0.968 0.008 92);
-      --bg-panel: oklch(0.988 0.004 92);
-      --bg-elevated: oklch(0.944 0.011 90);
-      --bg-spine-tint: oklch(0.942 0.032 64);
-      --bg-ai-tint: oklch(0.944 0.024 225);
-      --bg-win-tint: oklch(0.946 0.028 152);
-      --bg-done-tint: oklch(0.945 0.028 160);
-
-      --ink-primary: oklch(0.205 0.02 236);
-      --ink-secondary: oklch(0.395 0.02 236);
-      --ink-muted: oklch(0.535 0.016 236);
-
-      --line-subtle: oklch(0.855 0.012 90);
-      --line-strong: oklch(0.68 0.02 236);
-
-      --signal: oklch(0.505 0.155 46);
-      --signal-hover: oklch(0.44 0.15 46);
-      --signal-on: oklch(0.985 0.005 92);
-
-      --ai-accent: oklch(0.44 0.105 228);
-      --done-accent: oklch(0.46 0.118 160);
-
-      --badge-bg: oklch(0.23 0.022 236);
-      --badge-ink: oklch(0.965 0.006 92);
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      font-size: 16px;
-    }
-
-    body {
-      margin: 0;
-      font-family: var(--font-body);
-      background-color: var(--bg-canvas);
-      color: var(--ink-primary);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    html[data-theme="studio"] body {
-      line-height: 1.58;
-    }
-
-    a {
-      color: var(--signal);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.2em;
-      transition: color 150ms var(--ease-out-quart);
-    }
-
-    a:hover {
-      color: var(--signal-hover);
-      text-decoration-thickness: 2px;
-    }
-
-    a:focus-visible,
-    button:focus-visible,
-    input:focus-visible,
-    select:focus-visible {
-      outline: 2px solid var(--signal);
-      outline-offset: 2px;
-    }
-
-    code {
-      font-family: var(--font-mono);
-      font-size: 0.86em;
-      background-color: var(--bg-elevated);
-      padding: 0.12em 0.36em;
-      border-radius: 2px;
-    }
-
-    /* Sticky Top Command Bar */
-    .command-bar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background-color: var(--bg-panel);
-      border-bottom: 1px solid var(--line-subtle);
-    }
-
-    .command-inner {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: var(--space-xs) clamp(1rem, 2.5vw, 2.25rem);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-    }
-
-    .sys-id {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.04em;
-      color: var(--ink-secondary);
-    }
-
-    .sys-tag {
-      background-color: var(--signal);
-      color: var(--signal-on);
-      font-weight: 600;
-      padding: 0.16rem 0.48rem;
-      border-radius: 2px;
-      text-transform: uppercase;
-    }
-
-    .timer-cluster {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-xs);
-      background-color: var(--bg-canvas);
-      border: 1px solid var(--line-subtle);
-      padding: 0.25rem 0.5rem;
-      border-radius: 3px;
-    }
-
-    .timer-cluster.is-running {
-      border-color: var(--signal);
-      background-color: var(--bg-spine-tint);
-    }
-
-    .timer-readout {
-      font-family: var(--font-mono);
-      font-size: 0.92rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink-primary);
-      min-width: 3.6rem;
-      text-align: center;
-    }
-
-    .timer-select {
-      font-family: var(--font-mono);
-      font-size: 0.73rem;
-      background-color: var(--bg-panel);
-      color: var(--ink-secondary);
-      border: 1px solid var(--line-subtle);
-      padding: 0.2rem 0.4rem;
-      border-radius: 2px;
-    }
-
-    .utility-cluster {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn {
-      font-family: var(--font-body);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.35rem 0.68rem;
-      border: 1px solid var(--line-subtle);
-      background-color: var(--bg-panel);
-      color: var(--ink-primary);
-      border-radius: 2px;
-      cursor: pointer;
-      transition: background-color 140ms var(--ease-out-quart), border-color 140ms var(--ease-out-quart), transform 100ms var(--ease-out-quart);
-    }
-
-    .btn:hover {
-      background-color: var(--bg-elevated);
-      border-color: var(--line-strong);
-    }
-
-    .btn:active {
-      transform: scale(0.985);
-    }
-
-    .btn-signal {
-      background-color: var(--signal);
-      border-color: var(--signal);
-      color: var(--signal-on);
-    }
-
-    .btn-signal:hover {
-      background-color: var(--signal-hover);
-      border-color: var(--signal-hover);
-    }
-
-    .monk-banner {
-      display: none;
-      background-color: var(--bg-spine-tint);
-      border-bottom: 1px solid var(--signal);
-      padding: 0.4rem clamp(1rem, 2.5vw, 2.25rem);
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      color: var(--ink-primary);
-      text-align: center;
-      letter-spacing: 0.02em;
-    }
-
-    .monk-banner.is-active {
-      display: block;
-    }
-
-    /* Editorial Masthead */
-    .spec-header {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: clamp(2rem, 4vw, 3.25rem) clamp(1rem, 2.5vw, 2.25rem) var(--space-2xl);
-      border-bottom: 1px solid var(--line-strong);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-xl);
-    }
-
-    @media (min-width: 980px) {
-      .spec-header {
-        grid-template-columns: 1.32fr 1fr;
-        align-items: end;
-      }
-    }
-
-    .spec-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--signal);
-      margin: 0 0 var(--space-xs);
-    }
-
-    .spec-title {
-      font-family: var(--font-display);
-      font-size: clamp(2rem, 3.7vw, 3.15rem);
-      font-weight: 800;
-      line-height: 1.07;
-      letter-spacing: -0.025em;
-      margin: 0 0 var(--space-md);
-    }
-
-    .spec-summary {
-      font-size: 1.04rem;
-      color: var(--ink-secondary);
-      max-width: 66ch;
-      margin: 0;
-    }
-
-    .protocol-box {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--line-subtle);
-      padding: var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
-    }
-
-    .protocol-heading {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--signal);
-      margin: 0;
-      padding-bottom: var(--space-xs);
-      border-bottom: 1px solid var(--line-subtle);
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .protocol-rules {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-sm);
-      font-size: 0.87rem;
-      line-height: 1.45;
-    }
-
-    .rule-code {
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
-      color: var(--ink-muted);
-      display: block;
-      margin-bottom: 2px;
-    }
-
-    /* Interactive 5-Point AI PR Diff Gate (Daily Workday Tool!) */
-    .pr-gate-strip {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: var(--space-lg) clamp(1rem, 2.5vw, 2.25rem);
-      border-bottom: 1px solid var(--line-subtle);
-      background-color: var(--bg-panel);
-    }
-
-    .pr-gate-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-sm);
-    }
-
-    .pr-gate-title {
-      font-family: var(--font-mono);
-      font-size: 0.77rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--ai-accent);
-      margin: 0;
-    }
-
-    .pr-gate-actions {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--ink-secondary);
-    }
-
-    .pr-gate-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: var(--space-xs);
-    }
-
-    .pr-gate-item {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--space-xs);
-      padding: 0.5rem 0.6rem;
-      background-color: var(--bg-canvas);
-      border: 1px solid var(--line-subtle);
-      border-radius: 2px;
-      cursor: pointer;
-      font-size: 0.84rem;
-      line-height: 1.38;
-    }
-
-    .pr-gate-item.is-checked {
-      background-color: var(--bg-done-tint);
-      border-color: var(--done-accent);
-    }
-
-    /* 4-Pillar Skill Telemetry Strip */
-    .pillars-strip {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: var(--space-lg) clamp(1rem, 2.5vw, 2.25rem);
-      border-bottom: 1px solid var(--line-subtle);
-    }
-
-    .pillars-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-md);
-    }
-
-    .pillars-title {
-      font-family: var(--font-mono);
-      font-size: 0.77rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--ink-secondary);
-      margin: 0;
-    }
-
-    .pillars-sub {
-      font-size: 0.84rem;
-      color: var(--ink-muted);
-      margin: 0;
-    }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: var(--space-md);
-    }
-
-    .pillar-cell {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--line-subtle);
-      padding: var(--space-md);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    .pillar-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-xs);
-    }
-
-    .pillar-name {
-      font-family: var(--font-display);
-      font-size: 0.94rem;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .pillar-controls {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .step-btn {
-      width: 1.45rem;
-      height: 1.45rem;
-      padding: 0;
-      border: 1px solid var(--line-subtle);
-      background-color: var(--bg-canvas);
-      color: var(--ink-primary);
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      cursor: pointer;
-      border-radius: 2px;
-    }
-
-    .step-btn:hover {
-      border-color: var(--signal);
-      color: var(--signal);
-    }
-
-    .pillar-bar {
-      height: 5px;
-      background-color: var(--bg-canvas);
-      overflow: hidden;
-    }
-
-    .pillar-bar-fill {
-      height: 100%;
-      background-color: var(--signal);
-      transition: width 260ms var(--ease-out-expo);
-    }
-
-    .pillar-target {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-    }
-
-    /* Main Workspace */
-    .main-grid {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: var(--space-2xl) clamp(1rem, 2.5vw, 2.25rem) var(--space-4xl);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-2xl);
-    }
-
-    @media (min-width: 1040px) {
-      .main-grid {
-        grid-template-columns: 305px minmax(0, 1fr);
-        align-items: start;
-      }
-    }
-
-    .rail {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
-
-    @media (min-width: 1040px) {
-      .rail {
-        position: sticky;
-        top: 4.5rem;
-      }
-    }
-
-    .telemetry-box {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--line-subtle);
-      padding: var(--space-md);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    .telemetry-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-    }
-
-    .telemetry-label {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--ink-secondary);
-    }
-
-    .telemetry-big {
-      font-family: var(--font-display);
-      font-size: 1.65rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink-primary);
-    }
-
-    .meter-track {
-      height: 6px;
-      background-color: var(--bg-canvas);
-      overflow: hidden;
-      margin: 4px 0;
-    }
-
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      background-color: var(--done-accent);
-      transition: width 300ms var(--ease-out-expo);
-    }
-
-    .telemetry-caption {
-      font-size: 0.82rem;
-      color: var(--ink-muted);
-      font-variant-numeric: tabular-nums;
-      margin: 0;
-    }
-
-    .filter-box {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    .search-field {
-      width: 100%;
-      padding: 0.52rem 0.75rem;
-      font-family: var(--font-body);
-      font-size: 0.9rem;
-      background-color: var(--bg-panel);
-      color: var(--ink-primary);
-      border: 1px solid var(--line-subtle);
-      border-radius: 2px;
-    }
-
-    .search-field::placeholder {
-      color: var(--ink-muted);
-    }
-
-    .chip-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .filter-chip {
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
-      padding: 0.25rem 0.5rem;
-      border: 1px solid var(--line-subtle);
-      background-color: var(--bg-panel);
-      color: var(--ink-secondary);
-      border-radius: 2px;
-      cursor: pointer;
-    }
-
-    .filter-chip:hover {
-      border-color: var(--line-strong);
-      color: var(--ink-primary);
-    }
-
-    .filter-chip[aria-pressed="true"] {
-      background-color: var(--signal);
-      border-color: var(--signal);
-      color: var(--signal-on);
-      font-weight: 600;
-    }
-
-    .phase-nav {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      border-top: 1px solid var(--line-subtle);
-    }
-
-    .phase-nav li {
-      border-bottom: 1px solid var(--line-subtle);
-    }
-
-    .phase-link {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.52rem 0.2rem;
-      text-decoration: none;
-      font-size: 0.87rem;
-      font-weight: 500;
-      color: var(--ink-secondary);
-    }
-
-    .phase-link:hover {
-      color: var(--ink-primary);
-      text-decoration: none;
-    }
-
-    .phase-counter {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Roadmap Stream */
-    .roadmap-stream {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-2xl);
-    }
-
-    .stage-unit {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--line-subtle);
-      scroll-margin-top: 5rem;
-    }
-
-    .stage-header-btn {
-      width: 100%;
-      background: none;
-      border: none;
-      border-bottom: 1px solid var(--line-subtle);
-      color: inherit;
-      text-align: left;
-      padding: var(--space-lg);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: var(--space-md);
-    }
-
-    .stage-header-btn:hover {
-      background-color: var(--bg-elevated);
-    }
-
-    .stage-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--signal);
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .stage-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.25rem, 2vw, 1.55rem);
-      font-weight: 800;
-      margin: 0 0 var(--space-xs);
-      line-height: 1.2;
-    }
-
-    .token-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .tech-token {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-      background-color: var(--badge-bg);
-      color: var(--badge-ink);
-      padding: 0.14rem 0.44rem;
-      border-radius: 2px;
-    }
-
-    .stage-meta-right {
-      display: flex;
-      align-items: center;
-      gap: var(--space-sm);
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      flex-shrink: 0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .fold-arrow {
-      display: inline-block;
-      transition: transform 240ms var(--ease-out-expo);
-    }
-
-    .stage-unit[data-collapsed="true"] .fold-arrow {
-      transform: rotate(-90deg);
-    }
-
-    .stage-unit[data-collapsed="true"] .stage-header-btn {
-      border-bottom-color: transparent;
-    }
-
-    .stage-collapse {
-      display: grid;
-      grid-template-rows: 1fr;
-      transition: grid-template-rows 260ms var(--ease-out-expo);
-    }
-
-    .stage-unit[data-collapsed="true"] .stage-collapse {
-      grid-template-rows: 0fr;
-    }
-
-    .stage-collapse-inner {
-      overflow: hidden;
-    }
-
-    .stage-spread {
-      padding: var(--space-lg);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-xl);
-    }
-
-    @media (min-width: 840px) {
-      .stage-spread {
-        grid-template-columns: 0.72fr 1.28fr;
-        align-items: start;
-      }
-    }
-
-    .transfer-col {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-    }
-
-    .transfer-brief {
-      background-color: var(--bg-canvas);
-      border: 1px solid var(--line-subtle);
-      padding: var(--space-md);
-      font-size: 0.9rem;
-      color: var(--ink-secondary);
-      line-height: 1.55;
-    }
-
-    .transfer-label {
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--signal);
-      display: block;
-      margin-bottom: 4px;
-      font-weight: 600;
-    }
-
-    .spec-link-box {
-      display: inline-block;
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      padding: 0.45rem 0.7rem;
-      border: 1px solid var(--line-strong);
-      background-color: var(--bg-canvas);
-      color: var(--ink-primary);
-      text-decoration: none;
-      border-radius: 2px;
-    }
-
-    .spec-link-box:hover {
-      border-color: var(--signal);
-      color: var(--signal);
-      text-decoration: none;
-    }
-
-    .task-clusters {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
-
-    .cluster-heading {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      color: var(--ink-muted);
-      margin: 0 0 var(--space-xs);
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--line-subtle);
-    }
-
-    .cluster-heading.is-spine {
-      color: var(--signal);
-      border-bottom-color: var(--signal);
-    }
-
-    .cluster-heading.is-ai {
-      color: var(--ai-accent);
-      border-bottom-color: var(--ai-accent);
-    }
-
-    .cluster-heading.is-win {
-      color: var(--done-accent);
-      border-bottom-color: var(--done-accent);
-    }
-
-    .task-list {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .task-row {
-      display: flex;
-      align-items: flex-start;
-      gap: var(--space-sm);
-      padding: 0.55rem 0.65rem;
-      border: 1px solid transparent;
-      border-radius: 2px;
-      transition: background-color 140ms var(--ease-out-quart);
-    }
-
-    .task-row:hover {
-      background-color: var(--bg-elevated);
-    }
-
-    .task-row.kind-spine {
-      background-color: var(--bg-spine-tint);
-      border-color: var(--line-subtle);
-    }
-
-    .task-row.kind-ai {
-      background-color: var(--bg-ai-tint);
-      border-color: var(--line-subtle);
-    }
-
-    .task-row.kind-win {
-      background-color: var(--bg-win-tint);
-      border-color: var(--line-subtle);
-    }
-
-    .task-row.is-completed {
-      background-color: var(--bg-done-tint);
-    }
-
-    .task-row.is-completed .task-title {
-      text-decoration: line-through;
-      color: var(--ink-muted);
-    }
-
-    .task-check {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 1.12rem;
-      height: 1.12rem;
-      margin-top: 0.24rem;
-      flex-shrink: 0;
-      border: 1.5px solid var(--line-strong);
-      border-radius: 2px;
-      background-color: var(--bg-canvas);
-      cursor: pointer;
-      display: grid;
-      place-content: center;
-    }
-
-    .task-check::before {
-      content: "";
-      width: 0.6rem;
-      height: 0.6rem;
-      transform: scale(0);
-      transition: transform 130ms var(--ease-out-expo);
-      background-color: var(--bg-canvas);
-      clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
-    }
-
-    .task-check:checked {
-      background-color: var(--done-accent);
-      border-color: var(--done-accent);
-    }
-
-    .task-check:checked::before {
-      transform: scale(1);
-    }
-
-    .task-body {
-      flex: 1;
-      min-width: 0;
-      max-width: 68ch;
-      font-size: 0.94rem;
-    }
-
-    .task-title {
-      font-weight: 600;
-      color: var(--ink-primary);
-    }
-
-    .task-kind-pill {
-      font-family: var(--font-mono);
-      font-size: 0.67rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.08rem 0.36rem;
-      border: 1px solid var(--line-subtle);
-      color: var(--ink-secondary);
-      border-radius: 2px;
-      margin-left: 0.35rem;
-      vertical-align: middle;
-    }
-
-    .task-detail {
-      font-size: 0.88rem;
-      color: var(--ink-secondary);
-      margin-top: 3px;
-    }
-
-    .empty-box {
-      display: none;
-      border: 1px dashed var(--line-strong);
-      background-color: var(--bg-panel);
-      padding: var(--space-2xl);
-    }
-
-    .empty-box.is-shown {
-      display: block;
-    }
-
-    .empty-box h3 {
-      font-family: var(--font-display);
-      margin: 0 0 var(--space-xs);
-    }
-
-    .empty-box p {
-      color: var(--ink-secondary);
-      margin: 0 0 var(--space-md);
-      max-width: 58ch;
-    }
-
-    footer {
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: var(--space-xl) clamp(1rem, 2.5vw, 2.25rem) var(--space-3xl);
-      border-top: 1px solid var(--line-subtle);
-      color: var(--ink-muted);
-      font-size: 0.85rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-md);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
-    }
-
-    @media print {
-      .command-bar, .monk-banner, .filter-box, .phase-nav, .fold-arrow, .step-btn {
-        display: none !important;
-      }
-      .main-grid {
-        grid-template-columns: 1fr !important;
-      }
-      .stage-unit[data-collapsed="true"] .stage-collapse {
-        grid-template-rows: 1fr !important;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Fira+Code:wght@400;500;600;700&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/spineforge.css" />
 </head>
 <body>
 
-  <!-- Top Command Bar -->
+  <!-- Sticky Top Flight-Deck Command Bar -->
   <header class="command-bar">
     <div class="command-inner">
       <div class="sys-id">
-        <span class="sys-tag">v2 · 30/70 Split</span>
-        <span>Manual Spine · AI Velocity Playbook</span>
+        <span class="sys-tag">SPINEFORGE v3</span>
+        <span class="hud-pill" id="rankBadgeHud">R-01 · CRUD Scaffolder</span>
+        <span class="hud-pill hud-pill-xp" id="xpBadgeHud">0 XP</span>
+        <span class="hud-pill hud-pill-combo" id="comboBadgeHud">STREAK 0x</span>
       </div>
 
-      <div class="timer-cluster" id="timerCluster" aria-label="Manual Spine Focus Timer">
-        <select id="timerPreset" class="timer-select" aria-label="Select focus session type">
+      <div class="timer-cluster" id="timerCluster" aria-label="Monk Sprint Focus Timer">
+        <select id="timerPreset" class="timer-select" aria-label="Select sprint duration">
           <option value="20">20m First-Pass Debug (No AI)</option>
+          <option value="25">25m Friday Practical DSA</option>
           <option value="45" selected>45m Weekday Morning Spine</option>
           <option value="90">90m Weekend BeaconCRM Lab</option>
         </select>
         <span class="timer-readout" id="timerDisplay">45:00</span>
-        <button type="button" class="btn btn-signal" id="timerStartBtn">Start Focus</button>
+        <button type="button" class="btn btn-signal" id="timerStartBtn">Start Sprint</button>
         <button type="button" class="btn" id="timerResetBtn">Reset</button>
+        <button type="button" class="btn btn-mono" id="toggleSprintDeckBtn">Contract: Iron Monk (2.2x)</button>
       </div>
 
       <div class="utility-cluster">
-        <button type="button" class="btn" id="foldAllBtn">Collapse All</button>
+        <button type="button" class="btn btn-mono" id="sfxToggleBtn">SFX: ON</button>
+        <button type="button" class="btn btn-mono" id="quickBragBtn">Brag-Doc .md</button>
         <button type="button" class="btn" id="backupBtn">Export JSON</button>
         <button type="button" class="btn" id="restoreBtn">Import</button>
         <input type="file" id="restoreInput" accept="application/json" hidden />
-        <button type="button" class="btn" id="printPageBtn">Print</button>
         <button type="button" class="btn" id="themeToggleBtn">Studio Light</button>
       </div>
     </div>
   </header>
 
+  <!-- Balatro-Style Monk Sprint Contract Card Drawer -->
+  <section class="sprint-deck-drawer" id="sprintDeckDrawer" aria-label="Monk Sprint Tactical Contract Deck">
+    <div class="sprint-deck-inner">
+      <div class="sprint-deck-top">
+        <h2 class="sprint-deck-title">Monk Sprint Tactical Contract Deck · Pick 1 Risk/Reward Modifier Before Starting</h2>
+        <div class="utility-cluster">
+          <button type="button" class="btn btn-mono" id="rerollCardsBtn">Deal 3 New Contracts ↻</button>
+          <button type="button" class="btn btn-alert btn-mono" id="testChaosBtn">Inject Live Chaos Event ⚡</button>
+          <button type="button" class="btn btn-mono" id="closeDeckBtn">Close</button>
+        </div>
+      </div>
+      <div class="sprint-cards-grid" id="sprintCardsGrid"></div>
+    </div>
+  </section>
+
+  <!-- Active Sprint Contract Banner -->
   <div class="monk-banner" id="monkBanner" role="status">
-    MANUAL SPINE TIMER ACTIVE — Write schemas, SQL/RLS, state invariants, or trace logs yourself first. Save AI for boilerplate after the spine is locked.
+    <span id="monkBannerText">MANUAL SPINE SPRINT ACTIVE — Hand-write schemas, SQL/RLS, state locks, and tests before prompting.</span>
   </div>
 
-  <!-- Masthead -->
+  <!-- Live Chaos Edge-Case Injection Banner -->
+  <div class="chaos-banner" id="chaosBanner" role="alert">
+    <div class="chaos-inner">
+      <div>
+        <span class="chaos-tag" id="chaosTitle">CHAOS INJECTION</span>
+        <span id="chaosPrompt">Verify your current code handles duplicate concurrent submissions safely.</span>
+      </div>
+      <button type="button" class="btn btn-mono" id="dismissChaosBtn">Acknowledge &amp; Clear</button>
+    </div>
+  </div>
+
+  <!-- Floating XP / Telemetry Toast Layer -->
+  <div class="xp-toast-layer" id="xpToastLayer" aria-live="polite"></div>
+
+  <!-- Masthead + 30/70 Equilibrium Reactor -->
   <section class="spec-header">
     <div>
-      <p class="spec-kicker">Junior (7 Mo YOE) → High-Velocity Mid-Level Backend &amp; Product Engineer</p>
+      <p class="spec-kicker">Junior (7 Mo YOE) → Mid-Level Backend &amp; Systems Engineer · Beacon-OS Tactical Engine</p>
       <h1 class="spec-title">Manual Spine (30%), AI Velocity (70%)</h1>
       <p class="spec-summary">
-        Zero 500-page textbook walls and zero repetitive repo setup. Build <strong>one evolving flagship system (<code>BeaconCRM</code>: NestJS + Kysely + Postgres 18 RLS + React + Go Sidecar)</strong> across 6 smooth stages—hand-crafting the high-risk 30% while delegating boilerplate to AI so you ship faster at work every week.
+        Build <strong>one evolving flagship system (<code>BeaconCRM</code>: NestJS + Kysely + Postgres 18 RLS + React + Go Sidecar)</strong> across 6 stages. Hunt poisoned AI PRs in the <strong>Saboteur Arena</strong>, survive <strong>6 SEV-1 Boss Raids</strong>, maintain your <strong>30/70 Reactor</strong>, and vault promotion-ready receipts.
       </p>
-    </div>
 
-    <aside class="protocol-box" aria-label="Operating Rules">
-      <h2 class="protocol-heading">
-        <span>The AI-Era Operating Split</span>
-        <span id="loggedFocusReadout">0m logged</span>
-      </h2>
-      <ul class="protocol-rules">
-        <li>
-          <span class="rule-code">30% MANUAL SPINE</span>
-          Hand-write schemas, SQL/RLS, state transitions, and key integration tests.
-        </li>
-        <li>
-          <span class="rule-code">70% AI VELOCITY</span>
-          Write a 15-line spec, let AI scaffold NestJS/React plumbing, audit the diff.
-        </li>
-        <li>
-          <span class="rule-code">20-MIN DEBUG RULE</span>
-          Read stack traces, logs &amp; <code>EXPLAIN ANALYZE</code> yourself for 20m before prompting.
-        </li>
-        <li>
-          <span class="rule-code">1 WORK WIN / STAGE</span>
-          Convert every stage into a visible Monday-to-Friday PR improvement at work.
-        </li>
-      </ul>
-    </aside>
-  </section>
-
-  <!-- Interactive Daily 5-Point AI PR Diff Auditor (Use at Work Every Day!) -->
-  <section class="pr-gate-strip" aria-label="Daily 5-Point AI PR Diff Auditor">
-    <div class="pr-gate-header">
-      <h2 class="pr-gate-title">Daily Workday Tool · 5-Point AI PR Diff Audit Gate (Check Before Pushing Any AI Code)</h2>
-      <div class="pr-gate-actions">
-        <span id="auditedPrCountText">0 PRs Audited</span>
-        <button type="button" class="btn btn-signal" id="logPrAuditBtn">Log Audited PR &amp; Reset</button>
-      </div>
-    </div>
-    <div class="pr-gate-grid" id="prGateGrid">
-      <label class="pr-gate-item"><input type="checkbox" class="task-check pr-gate-chk" data-gate="0" /><span><strong>1. Same Trx?</strong> Multi-table + job-staging writes share one Kysely <code>Trx</code>.</span></label>
-      <label class="pr-gate-item"><input type="checkbox" class="task-check pr-gate-chk" data-gate="1" /><span><strong>2. RLS Scoped?</strong> Runs as <code>app_user</code>; cross-dept UUID returns 0 rows / 404.</span></label>
-      <label class="pr-gate-item"><input type="checkbox" class="task-check pr-gate-chk" data-gate="2" /><span><strong>3. Zero N+1?</strong> No DB query inside loops; filters match composite indexes.</span></label>
-      <label class="pr-gate-item"><input type="checkbox" class="task-check pr-gate-chk" data-gate="3" /><span><strong>4. Retry-Safe?</strong> Double-click or duplicate webhook won't double-write.</span></label>
-      <label class="pr-gate-item"><input type="checkbox" class="task-check pr-gate-chk" data-gate="4" /><span><strong>5. Timeouts &amp; Logs?</strong> External HTTP has timeout; logs redact tokens/PII.</span></label>
-    </div>
-  </section>
-
-  <!-- 4-Pillar Self-Rating Telemetry -->
-  <section class="pillars-strip" aria-label="Unassisted Skill Baseline and Target Ratings">
-    <div class="pillars-header">
-      <h2 class="pillars-title">Unassisted Spine Calibration (Rate Honest Comfort Without AI: 1.0 → 5.0)</h2>
-      <p class="pillars-sub">Started at 2.5 / 5 · Target: 4.5 / 5 by Month 12</p>
-    </div>
-    <div class="pillars-grid" id="pillarsGrid"></div>
-  </section>
-
-  <!-- Main Workspace -->
-  <div class="main-grid">
-    <aside class="rail" aria-label="Progress and Stage Navigation">
-      <div class="telemetry-box">
-        <div class="telemetry-row">
-          <span class="telemetry-label">6-Stage Progression</span>
-          <span class="telemetry-big" id="overallPct">0%</span>
-        </div>
-        <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallBar">
-          <div class="meter-fill" id="overallFill"></div>
-        </div>
-        <p class="telemetry-caption" id="overallCountText">0 of 0 items completed.</p>
-      </div>
-
-      <div class="filter-box">
-        <label for="queryInput" class="telemetry-label">Search Concept or Tool</label>
-        <input type="search" id="queryInput" class="search-field" placeholder="e.g. Kysely, RLS, React, Docker, MCP, Go..." />
-        <div class="chip-group" role="group" aria-label="Filter by mode">
-          <button type="button" class="filter-chip" data-mode="all" aria-pressed="true">All</button>
-          <button type="button" class="filter-chip" data-mode="todo" aria-pressed="false">Unfinished</button>
-          <button type="button" class="filter-chip" data-mode="spine" aria-pressed="false">Manual Spine (30%)</button>
-          <button type="button" class="filter-chip" data-mode="ai" aria-pressed="false">AI Velocity (70%)</button>
-          <button type="button" class="filter-chip" data-mode="win" aria-pressed="false">Work Wins &amp; DSA</button>
-        </div>
-      </div>
-
-      <nav aria-label="6 Stages">
-        <ul class="phase-nav">
-          <li><a class="phase-link" href="#stage-1"><span>Stage 1 · Core SQL &amp; React Seam</span><span class="phase-counter" data-nav-count="stage-1">0/0</span></a></li>
-          <li><a class="phase-link" href="#stage-2"><span>Stage 2 · FORCE RLS &amp; Cascades</span><span class="phase-counter" data-nav-count="stage-2">0/0</span></a></li>
-          <li><a class="phase-link" href="#stage-3"><span>Stage 3 · Workers &amp; Docker/CI</span><span class="phase-counter" data-nav-count="stage-3">0/0</span></a></li>
-          <li><a class="phase-link" href="#stage-4"><span>Stage 4 · AI Triage &amp; MCP</span><span class="phase-counter" data-nav-count="stage-4">0/0</span></a></li>
-          <li><a class="phase-link" href="#stage-5"><span>Stage 5 · Go Ingest Sidecar</span><span class="phase-counter" data-nav-count="stage-5">0/0</span></a></li>
-          <li><a class="phase-link" href="#stage-6"><span>Stage 6 · Cloud Ship &amp; ADRs</span><span class="phase-counter" data-nav-count="stage-6">0/0</span></a></li>
-        </ul>
+      <nav class="mode-tabs" role="tablist" aria-label="Tactical Modes">
+        <button type="button" class="mode-tab" role="tab" data-view="playbook" aria-selected="true">
+          <span class="key-hint">1</span>
+          <span>System Map &amp; Playbook</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" data-view="saboteur" aria-selected="false">
+          <span class="key-hint">2</span>
+          <span>AI Diff Saboteur</span>
+          <span id="tabSaboteurCount">0/18</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" data-view="raids" aria-selected="false">
+          <span class="key-hint">3</span>
+          <span>SEV-1 Boss Raids</span>
+          <span id="tabRaidsCount">0/6</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" data-view="vault" aria-selected="false">
+          <span class="key-hint">4</span>
+          <span>Brag-Doc &amp; Relics</span>
+          <span id="tabVaultReceipts">0 Proofs</span>
+        </button>
       </nav>
-    </aside>
+    </div>
 
-    <main class="roadmap-stream">
-      <div class="empty-box" id="emptyBox">
-        <h3>No matching items for current filter</h3>
-        <p>Try searching for <code>RLS</code>, <code>Kysely</code>, <code>React</code>, <code>SKIP LOCKED</code>, <code>MCP</code>, or reset your filter chips.</p>
-        <button type="button" class="btn btn-signal" id="clearFiltersBtn">Reset Filters</button>
+    <aside class="reactor-box" id="reactorBox" aria-label="30/70 Equilibrium Reactor">
+      <div class="reactor-top">
+        <span class="reactor-state-badge" id="reactorStateBadge">REACTOR NOMINAL</span>
+        <span class="reactor-mult" id="reactorMultBadge">1.00x XP</span>
       </div>
 
-      <div id="streamContainer"></div>
-    </main>
+      <div class="reactor-meters">
+        <div class="meter-cell">
+          <div class="meter-head">
+            <span>SPINE / AI SPLIT</span>
+            <span id="spineShareText">30% Spine / 70% AI</span>
+          </div>
+          <div class="meter-bar-wrap">
+            <div class="meter-bar-fill" id="spineShareFill" style="width: 30%"></div>
+          </div>
+        </div>
+        <div class="meter-cell">
+          <div class="meter-head">
+            <span>VIBE-ROT DEBT</span>
+            <span id="vibeRotText">0%</span>
+          </div>
+          <div class="meter-bar-wrap">
+            <div class="meter-bar-fill is-rot" id="vibeRotFill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <p class="reactor-directive" id="reactorDirectiveText">
+        Combine 1 Manual Spine / Diff Audit with 1 AI Velocity / PR check to ignite 2.0x Flow Overclock.
+      </p>
+
+      <div class="rank-strip">
+        <div class="meter-head">
+          <span id="rankProgressLabel">R-01 · CRUD Scaffolder</span>
+          <span id="rankNextText">650 XP to Trx Apprentice</span>
+        </div>
+        <div class="meter-bar-wrap">
+          <div class="meter-bar-fill is-rank" id="rankProgressFill" style="width: 0%"></div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ==================== VIEW 1: SYSTEM MAP & 6-STAGE PLAYBOOK ==================== -->
+  <div class="view-panel is-active" id="view-playbook" role="tabpanel">
+    <!-- Fog-of-War BeaconCRM Architecture Map -->
+    <section class="schematic-strip" aria-label="BeaconCRM Fog-of-War Architecture Schematic">
+      <div class="schematic-head">
+        <h2 class="section-kicker">BeaconCRM Live Architecture Schematic · Unlock Subsystems &amp; Seal Stage Raids</h2>
+        <p class="schematic-sub">Complete ≥50% of a stage or defeat its SEV-1 Boss Raid to unfog the next subsystem</p>
+      </div>
+      <div class="topology-grid" id="topologyGrid"></div>
+    </section>
+
+    <!-- Daily Workday 5-Point AI PR Diff Audit Strip -->
+    <section class="pr-gate-strip" aria-label="Daily 5-Point AI PR Diff Auditor">
+      <div class="pr-gate-header">
+        <h2 class="pr-gate-title">Workday 5-Point AI PR Diff Audit Gate (Check Before Pushing Any Real AI PR)</h2>
+        <div class="pr-gate-actions">
+          <span id="auditedPrCountText">0 AI PRs Audited</span>
+          <input type="text" id="workdayPrNoteInput" class="pr-note-input" placeholder="Optional: PR # or bug caught (+35 XP)" aria-label="Workday PR note" />
+          <button type="button" class="btn btn-signal" id="logPrAuditBtn">Log Real PR (+65 XP)</button>
+          <button type="button" class="btn btn-mono" id="jumpSaboteurBtn">Play Timed Diff Duel →</button>
+        </div>
+      </div>
+      <div class="pr-gate-grid" id="prGateGrid">
+        <label class="pr-gate-item"><input type="checkbox" class="task-check pr-gate-chk" data-gate="0" /><span><strong>G1. Same Trx?</strong> Multi-table + job-staging writes share one Kysely <code>Trx</code>.</span></label>
+        <label class="pr-gate-item"><input type="checkbox" class="task-check pr-gate-chk" data-gate="1" /><span><strong>G2. FORCE RLS?</strong> Runs as <code>app_user</code>; cross-dept UUID returns 0 rows / 404.</span></label>
+        <label class="pr-gate-item"><input type="checkbox" class="task-check pr-gate-chk" data-gate="2" /><span><strong>G3. Zero N+1?</strong> No DB query inside loops; filters match composite indexes.</span></label>
+        <label class="pr-gate-item"><input type="checkbox" class="task-check pr-gate-chk" data-gate="3" /><span><strong>G4. Retry-Safe?</strong> Double-click or duplicate webhook won't double-write.</span></label>
+        <label class="pr-gate-item"><input type="checkbox" class="task-check pr-gate-chk" data-gate="4" /><span><strong>G5. Timeouts &amp; PII?</strong> External HTTP has timeout; logs/prompts scrub PII.</span></label>
+      </div>
+    </section>
+
+    <!-- Main 6-Stage Workspace -->
+    <div class="main-grid">
+      <aside class="rail" aria-label="Progress and Stage Navigation">
+        <div class="telemetry-box">
+          <div class="telemetry-row">
+            <span class="telemetry-label">6-Stage Progression</span>
+            <span class="telemetry-big" id="overallPct">0%</span>
+          </div>
+          <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallBar">
+            <div class="meter-fill" id="overallFill"></div>
+          </div>
+          <p class="telemetry-caption" id="overallCountText">0 of 27 milestones · 0/6 raids sealed.</p>
+          <p class="telemetry-caption" id="loggedFocusReadout" style="color: var(--signal); font-family: var(--font-mono); font-size: 0.75rem;">0m spine focus (0 sprints)</p>
+        </div>
+
+        <div class="filter-box">
+          <label for="queryInput" class="telemetry-label">Search Concept, Tool, or Receipt</label>
+          <input type="search" id="queryInput" class="search-field" placeholder="e.g. Kysely, RLS, SKIP LOCKED, MCP, Go..." />
+          <div class="chip-group" role="group" aria-label="Filter by mode">
+            <button type="button" class="filter-chip" data-mode="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-chip" data-mode="todo" aria-pressed="false">Unfinished</button>
+            <button type="button" class="filter-chip" data-mode="spine" aria-pressed="false">Manual Spine (30%)</button>
+            <button type="button" class="filter-chip" data-mode="ai" aria-pressed="false">AI Velocity (70%)</button>
+            <button type="button" class="filter-chip" data-mode="win" aria-pressed="false">Work Wins</button>
+          </div>
+          <button type="button" class="btn btn-mono" id="foldAllBtn" style="margin-top: 4px;">Collapse Stages</button>
+        </div>
+
+        <nav aria-label="6 Stages">
+          <ul class="phase-nav" id="phaseNavList">
+            <li><a class="phase-link" href="#stage-1"><span>Stage 1 · Core SQL &amp; Seam</span><span class="phase-counter" data-nav-count="stage-1">0/7</span></a></li>
+            <li><a class="phase-link" href="#stage-2"><span>Stage 2 · FORCE RLS &amp; Locks</span><span class="phase-counter" data-nav-count="stage-2">0/6</span></a></li>
+            <li><a class="phase-link" href="#stage-3"><span>Stage 3 · Workers &amp; Docker</span><span class="phase-counter" data-nav-count="stage-3">0/7</span></a></li>
+            <li><a class="phase-link" href="#stage-4"><span>Stage 4 · AI Triage &amp; MCP</span><span class="phase-counter" data-nav-count="stage-4">0/6</span></a></li>
+            <li><a class="phase-link" href="#stage-5"><span>Stage 5 · Go Ingest Sidecar</span><span class="phase-counter" data-nav-count="stage-5">0/5</span></a></li>
+            <li><a class="phase-link" href="#stage-6"><span>Stage 6 · Cloud Ship &amp; ADRs</span><span class="phase-counter" data-nav-count="stage-6">0/3</span></a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="roadmap-stream">
+        <div class="empty-box" id="emptyBox">
+          <h3>No matching items for current filter</h3>
+          <p>Try searching for <code>RLS</code>, <code>Kysely</code>, <code>SKIP LOCKED</code>, <code>MCP</code>, <code>pgxpool</code>, or reset your filter chips.</p>
+          <button type="button" class="btn btn-signal" id="clearFiltersBtn">Reset Filters</button>
+        </div>
+
+        <div id="streamContainer"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 2: AI PR DIFF SABOTEUR ARENA ==================== -->
+  <div class="view-panel" id="view-saboteur" role="tabpanel">
+    <div class="arena-shell">
+      <div class="arena-toolbar">
+        <div class="arena-stats">
+          <span class="section-kicker">AI PR DIFF SABOTEUR ARENA</span>
+          <select id="saboteurStageFilter" class="timer-select" aria-label="Filter PR diffs by stage">
+            <option value="all">All 6 Stages (18 PRs)</option>
+            <option value="unmastered">Unmastered PRs Only</option>
+            <option value="stage-1">Stage 1 · Core SQL, Trx &amp; React Seam</option>
+            <option value="stage-2">Stage 2 · FORCE RLS &amp; State Cascades</option>
+            <option value="stage-3">Stage 3 · SKIP LOCKED Workers &amp; OAuth</option>
+            <option value="stage-4">Stage 4 · Shadow/Apply AI &amp; MCP</option>
+            <option value="stage-5">Stage 5 · Go Concurrency Sidecar</option>
+            <option value="stage-6">Stage 6 · Cloud Pool Math &amp; Boot Guards</option>
+          </select>
+          <span id="saboteurMasteryReadout">0/18 Mastered</span>
+        </div>
+
+        <div class="utility-cluster">
+          <span class="arena-clock" id="saboteurClock">01:30</span>
+          <button type="button" class="btn btn-mono" id="saboteurTimedToggle">90s Clock: ON</button>
+          <button type="button" class="btn btn-mono" id="nextDiffBtn">Skip / Next PR →</button>
+        </div>
+      </div>
+
+      <div class="arena-workspace">
+        <div class="diff-window">
+          <div class="diff-window-head">
+            <div>
+              <h2 class="diff-pr-title" id="diffPrTitle">PR Diff</h2>
+              <span class="diff-file-path" id="diffFilePath">apps/api/src/...</span>
+            </div>
+            <span class="hud-pill btn-mono" id="diffMasteredBadge">UNVERIFIED DIFF</span>
+          </div>
+          <ol class="diff-lines" id="diffLinesList"></ol>
+        </div>
+
+        <aside class="verdict-panel" aria-label="Audit Verdict Console">
+          <div>
+            <p class="verdict-step-label">Step 1 · Pin Suspicious Line in Diff</p>
+            <div class="target-readout" id="selectedLineReadout">
+              Click a suspicious line in the diff to lock target, or Ship if clean.
+            </div>
+          </div>
+
+          <div>
+            <p class="verdict-step-label">Step 2 · Cite Violated 5-Point Audit Gate</p>
+            <div class="gate-picker" id="gatePickerList"></div>
+          </div>
+
+          <div class="verdict-actions">
+            <button type="button" class="btn btn-signal" id="rejectPrBtn">REJECT &amp; CITE GATE</button>
+            <button type="button" class="btn btn-done" id="shipPrBtn">SHIP TO PROD (CLEAN)</button>
+          </div>
+
+          <div class="postmortem-box" id="postmortemBox">
+            <p class="postmortem-headline" id="postmortemHeadline"></p>
+            <p class="postmortem-body" id="postmortemBody"></p>
+            <div class="postmortem-fix" id="postmortemFix"></div>
+            <div>
+              <button type="button" class="btn btn-signal btn-mono" id="postmortemNextBtn">Load Next PR Diff →</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 3: SEV-1 STAGE BOSS RAIDS ==================== -->
+  <div class="view-panel" id="view-raids" role="tabpanel">
+    <div class="raids-shell">
+      <aside class="boss-roster" aria-label="6 Stage Boss Encounters">
+        <p class="section-kicker" style="margin-bottom: 4px;">6 SEV-1 PRODUCTION BOSS RAIDS</p>
+        <div class="boss-roster" id="bossRosterList"></div>
+      </aside>
+      <section id="bossArenaContainer" aria-live="polite"></section>
+    </div>
+  </div>
+
+  <!-- ==================== VIEW 4: BRAG-DOC & CAREER CALIBRATION VAULT ==================== -->
+  <div class="view-panel" id="view-vault" role="tabpanel">
+    <div class="vault-shell">
+      <section aria-label="Unassisted 4-Pillar Self-Calibration">
+        <div class="schematic-head">
+          <h2 class="section-kicker">Unassisted Spine Calibration (Rate Honest Comfort Without AI: 1.0 → 5.0)</h2>
+          <p class="schematic-sub">Baseline: 2.5 / 5.0 · Month-12 Promotion Target: 4.5 / 5.0</p>
+        </div>
+        <div class="pillars-grid" id="pillarsGrid"></div>
+      </section>
+
+      <section aria-label="Architectural Raid Relics">
+        <div class="schematic-head">
+          <h2 class="section-kicker">Architectural Relics (Earned by Sealing SEV-1 Stage Boss Raids)</h2>
+        </div>
+        <div class="relics-grid" id="relicsGrid"></div>
+      </section>
+
+      <section aria-label="Auto-Compiled Mid-Level Promotion Brag-Doc">
+        <div class="schematic-head">
+          <h2 class="section-kicker">Live Promotion &amp; Interview Brag-Doc Ledger</h2>
+          <div class="utility-cluster">
+            <button type="button" class="btn btn-mono" id="copyBragBtn">Copy Markdown</button>
+            <button type="button" class="btn btn-signal btn-mono" id="downloadBragBtn">Download Brag-Doc (.md)</button>
+          </div>
+        </div>
+        <pre class="brag-preview" id="bragDocPreview"></pre>
+      </section>
+    </div>
+  </div>
+
+  <!-- Slide-Over Embedded Tactical Spec Reader -->
+  <div class="spec-drawer-backdrop" id="specDrawerBackdrop" role="dialog" aria-modal="true" aria-labelledby="specDrawerTitle">
+    <div class="spec-drawer-panel">
+      <div class="spec-drawer-head">
+        <div>
+          <span class="stage-eyebrow" id="specDrawerPath">stages/stage-1/SPEC.md</span>
+          <h2 class="stage-title" id="specDrawerTitle" style="margin: 0;">Stage Specification</h2>
+        </div>
+        <div class="utility-cluster">
+          <a id="specDrawerRawLink" href="./README.md" target="_blank" rel="noopener" class="btn btn-mono">Raw .md ↗</a>
+          <button type="button" class="btn btn-signal btn-mono" id="closeSpecDrawerBtn">Close [Esc]</button>
+        </div>
+      </div>
+      <div id="specDrawerBody" style="display: flex; flex-direction: column; gap: 1.25rem;"></div>
+    </div>
   </div>
 
   <footer>
-    <span>v2 Manual Spine · AI Velocity Backend Playbook · Progress Saved Locally</span>
-    <button type="button" class="btn" id="wipeProgressBtn">Reset Workbook State</button>
+    <span>SPINEFORGE // Manual Spine (30%) · AI Velocity (70%) · Backwards-Compatible Local Telemetry</span>
+    <button type="button" class="btn" id="wipeProgressBtn">Reset All Telemetry</button>
   </footer>
 
-  <script>
-    const INITIAL_PILLARS = [
-      { id: "sql_rls", name: "1. Postgres 18, Raw SQL & RLS", score: 2.5, target: 4.5 },
-      { id: "http_seam", name: "2. API Contracts, Syncs & React Seam", score: 2.5, target: 4.5 },
-      { id: "async_go", name: "3. Async Queues & Go Concurrency", score: 2.5, target: 4.5 },
-      { id: "infra_ai", name: "4. AI Diff Auditing, Docker & MCP", score: 2.5, target: 4.5 }
-    ];
-
-    const STAGES = [
-      {
-        id: "stage-1",
-        eyebrow: "Stage 01 · Months 1–2 (Weeks 1–8) · Start BeaconCRM",
-        title: "Work-Stack Core: SQL Indexes, Kysely Trx & The React ↔ API Seam",
-        tokens: ["NESTJS", "KYSELY TRX", "CURSOR PAGINATION", "REACT SEAM"],
-        specUrl: "./stages/stage-1-work-stack-core/SPEC.md",
-        whySmooth: "Starts 100% inside your daily NestJS + Kysely + Postgres + React stack using short browser exercises—zero academic detours, immediate Monday-to-Friday speed.",
-        clusters: [
-          {
-            heading: "Bite-Sized Interactive & Visual Prep (1–3 Hrs Max Before Coding)",
-            kind: "study",
-            items: [
-              {
-                id: "s1-pgex",
-                badge: "Interactive SQL",
-                title: "SQLBolt Warm-Up → PostgreSQL Exercises (pgexercises.com: Joins & Aggregates)",
-                url: "https://pgexercises.com/",
-                detail: "Type real Postgres queries in the browser until JOINs, GROUP BY, and subqueries feel automatic."
-              },
-              {
-                id: "s1-index",
-                badge: "Visual Guide",
-                title: "Use The Index, Luke! (Ch. 1–3 & Keyset Pagination) + PlanetScale B-Tree Visual Guide",
-                url: "https://use-the-index-luke.com/",
-                detail: "Short visual chapters on why OFFSET slows down at 50k rows and how composite B-Tree indexes work."
-              },
-              {
-                id: "s1-ts-kysely",
-                badge: "Docs / Bite-Sized",
-                title: "Total TypeScript Free Generics/Narrowing + Kysely Transactions & RFC 9457 JSON Shape",
-                url: "https://kysely.dev/",
-                detail: "Focus only on explicit runtime payload narrowing, Kysely Trx passing, and clean 4xx/5xx error JSON."
-              }
-            ]
-          },
-          {
-            heading: "30% Manual Spine — Write 100% By Hand (No AI Codegen)",
-            kind: "spine",
-            items: [
-              {
-                id: "s1-trace",
-                badge: "20m Work Trace",
-                title: "Trace 1 Work Write Endpoint End-to-End Without Asking Claude",
-                detail: "Follow React submit -> DTO parser -> Kysely Trx write -> cache invalidation by hand in your work repo."
-              },
-              {
-                id: "s1-spine-schema",
-                badge: "Manual Spine",
-                title: "Hand-Write BeaconCRM Core Migration, Explicit DTO Parsers & Multi-Table Kysely Trx",
-                url: "./stages/stage-1-work-stack-core/SPEC.md",
-                detail: "Design organizations, persons, partial-unique person_emails, and cursor-paginated deals + EXPLAIN ANALYZE check."
-              }
-            ]
-          },
-          {
-            heading: "70% AI Velocity — Spec First, Generate Plumbing, Audit the Diff",
-            kind: "ai",
-            items: [
-              {
-                id: "s1-ai-seam",
-                badge: "AI + Diff Audit",
-                title: "Scaffold NestJS Controllers & React Filter Table, Then Harden the React ↔ API Seam",
-                url: "./docs/ai-diff-audit-checklist.md",
-                detail: "Verify URL filter params, AbortController search cancellation, double-click idempotency, and optimistic rollback."
-              }
-            ]
-          },
-          {
-            heading: "Monday-to-Friday Career Win",
-            kind: "win",
-            items: [
-              {
-                id: "s1-win",
-                badge: "Work Win 01",
-                title: "Speed Up 1 Slow Query or Missing Index at Work & Post Before/After EXPLAIN ms in Your PR",
-                detail: "Turns Month 1 study directly into visible engineering authority on your team."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: "stage-2",
-        eyebrow: "Stage 02 · Months 3–4 (Weeks 9–16) · Extend BeaconCRM",
-        title: "Multi-Department FORCE RLS, State-Machine Cascades & Real-DB Tests",
-        tokens: ["FORCE RLS", "APP_USER VS OWNER", "SELECT FOR UPDATE", "VITEST DB"],
-        specUrl: "./stages/stage-2-rls-and-state-cascades/SPEC.md",
-        whySmooth: "Layers authorization and state rules directly onto your working Stage 1 tables—teaching the exact invariants AI silently breaks in multi-shell CRMs.",
-        clusters: [
-          {
-            heading: "Bite-Sized Interactive & Visual Prep",
-            kind: "study",
-            items: [
-              {
-                id: "s2-crunchy",
-                badge: "Browser Postgres",
-                title: "Crunchy Data Interactive Postgres Tutorials (Transactions, Locks & Row-Level Security)",
-                url: "https://www.crunchydata.com/developers/tutorials",
-                detail: "Hands-on live Postgres labs in your browser—zero 500-page DBA textbook slog."
-              },
-              {
-                id: "s2-rls-doc",
-                badge: "15-Page Read",
-                title: "Postgres 18 Row Security Policies Doc (ENABLE vs FORCE RLS & SECURITY DEFINER)",
-                url: "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
-                detail: "Learn why connecting as table owner silently disables RLS policies unless tested as app_user."
-              }
-            ]
-          },
-          {
-            heading: "30% Manual Spine — Write 100% By Hand (No AI Codegen)",
-            kind: "spine",
-            items: [
-              {
-                id: "s2-trace",
-                badge: "20m Work Trace",
-                title: "Compare Owner vs App-Role RLS in psql & Diagram 1 Multi-Table State Cascade at Work",
-                detail: "Separate refusal guards (409), single-Trx mutations, and post-commit jobs on paper."
-              },
-              {
-                id: "s2-spine-rls",
-                badge: "Manual Spine",
-                title: "Hand-Write Dual DB Roles, FORCE RLS Policies, Locked Deal Cascade & scoping.int.test.ts",
-                url: "./stages/stage-2-rls-and-state-cascades/SPEC.md",
-                detail: "Prove Sales User A gets 0 rows / 404 when querying or patching HR/Support User B's restricted rows."
-              }
-            ]
-          },
-          {
-            heading: "70% AI Velocity — Spec First, Generate Plumbing, Audit the Diff",
-            kind: "ai",
-            items: [
-              {
-                id: "s2-ai-seed",
-                badge: "AI + Diff Audit",
-                title: "Generate 4-Department Seed Data, Timeline UI & Dev Actor-Switcher Toolbar With AI",
-                detail: "Run the 5-Point Diff Audit on every generated route to ensure zero admin-connection leaks."
-              }
-            ]
-          },
-          {
-            heading: "Monday-to-Friday Career Win & Calm Weekly DSA",
-            kind: "win",
-            items: [
-              {
-                id: "s2-win",
-                badge: "Work Win 02",
-                title: "Add or Tighten 1 Real-DB Permission/Scoping Integration Test on a Work PR",
-                detail: "Plus start 1× 20-min Friday practical DSA problem/week (HashMaps & Sets for contact deduplication)."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: "stage-3",
-        eyebrow: "Stage 03 · Months 5–6 (Weeks 17–24) · Extend BeaconCRM",
-        title: "Durable Workers, Webhooks & Painless Docker / CI",
-        tokens: ["SKIP LOCKED", "HMAC WEBHOOKS", "OAUTH MUTEX", "SLIM DOCKER"],
-        specUrl: "./stages/stage-3-workers-webhooks-and-docker/SPEC.md",
-        whySmooth: "Adds background jobs and container deployment to BeaconCRM using 2 famous 15-minute essays and 1 short book—turning Docker/Azure from an annoyance into a fast routine.",
-        clusters: [
-          {
-            heading: "Bite-Sized Visual Essays & Your 1 Book of the Year",
-            kind: "study",
-            items: [
-              {
-                id: "s3-brandur",
-                badge: "25-Min Read",
-                title: "Brandur Leach: Transactionally Staged Job Drains & Stripe-Like Idempotency in Postgres",
-                url: "https://brandur.org/job-drain",
-                detail: "Explains clearly why staging jobs in Postgres inside the same Trx beats dual-writing to Redis."
-              },
-              {
-                id: "s3-docker-guide",
-                badge: "Official Guide",
-                title: "Docker Multi-Stage Builds + Azure Container Apps Scaling & Postgres Pool Math",
-                url: "https://docs.docker.com/build/building/multi-stage/",
-                detail: "Learn only what an API owner needs: slim images, SIGTERM drain, healthchecks, and max_connections."
-              },
-              {
-                id: "s3-ousterhout",
-                badge: "1 Short Book",
-                title: "A Philosophy of Software Design (John Ousterhout — ~25 Easy Pages / Week)",
-                detail: "Your single book for the year: how to design deep, clean modules instead of shallow pass-through classes."
-              }
-            ]
-          },
-          {
-            heading: "30% Manual Spine — Write 100% By Hand (No AI Codegen)",
-            kind: "spine",
-            items: [
-              {
-                id: "s3-trace",
-                badge: "20m Work Trace",
-                title: "Trace 1 Background Worker Sync Loop, Checkpoints & Token Cache in Your Work Repo",
-                detail: "Verify how retries, external API timeouts, and secret-redacted logs work."
-              },
-              {
-                id: "s3-spine-worker",
-                badge: "Manual Spine",
-                title: "Hand-Write SKIP LOCKED Outbox Worker, HMAC Webhook Guard, Single-Flight OAuth Lock & SIGTERM",
-                url: "./stages/stage-3-workers-webhooks-and-docker/SPEC.md",
-                detail: "Prove with a unit test that 20 concurrent expired-token jobs fire exactly 1 OAuth refresh request."
-              }
-            ]
-          },
-          {
-            heading: "70% AI Velocity — Spec First, Generate Plumbing, Audit the Diff",
-            kind: "ai",
-            items: [
-              {
-                id: "s3-ai-docker",
-                badge: "AI + Diff Audit",
-                title: "Generate <150 MB Multi-Stage Dockerfile, GitHub Actions Postgres CI & Correlation ID Logs",
-                detail: "Inspect layers via 'docker history' and confirm integration tests pass in GitHub Actions."
-              }
-            ]
-          },
-          {
-            heading: "Monday-to-Friday Career Win & Calm Weekly DSA",
-            kind: "win",
-            items: [
-              {
-                id: "s3-win",
-                badge: "Work Win 03",
-                title: "Diagnose & Fix 1 Flaky Sync, Webhook Retry, or CI/Container Issue End-to-End at Work",
-                detail: "Plus 1× 20-min Friday practical DSA problem/week (Queues, Stacks & Sliding Windows)."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: "stage-4",
-        eyebrow: "Stage 04 · Months 7–8 (Weeks 25–32) · Extend BeaconCRM",
-        title: "Shadow / Suggest / Apply AI Pipelines & OAuth 2.1 Remote MCP",
-        tokens: ["AI.RUNS LEDGER", "CONFIDENCE GATES", "PII MASK", "MCP OAUTH 2.1"],
-        specUrl: "./stages/stage-4-ai-pipelines-and-mcp/SPEC.md",
-        whySmooth: "Plugs auditable AI triage and an OAuth 2.1 MCP server straight into BeaconCRM's Stage 2 RLS and Stage 3 worker—positioning you on high-visibility modern AI backend work.",
-        clusters: [
-          {
-            heading: "Bite-Sized Official Engineering Guides",
-            kind: "study",
-            items: [
-              {
-                id: "s4-anthropic",
-                badge: "20-Min Essay",
-                title: "Anthropic: 'Building Effective Agents' + Structured JSON Schema Outputs Docs",
-                url: "https://www.anthropic.com/research/building-effective-agents",
-                detail: "Why simple, deterministic workflows + strict schemas beat unpredictable autonomous agent loops."
-              },
-              {
-                id: "s4-mcp",
-                badge: "Protocol Spec",
-                title: "Model Context Protocol (MCP) Streamable HTTP & OAuth 2.1 + PKCE Authorization Spec",
-                url: "https://modelcontextprotocol.io/specification",
-                detail: "Understand protected-resource metadata, PKCE token checks, and user-scoped tool calls."
-              }
-            ]
-          },
-          {
-            heading: "30% Manual Spine — Write 100% By Hand (No AI Codegen)",
-            kind: "spine",
-            items: [
-              {
-                id: "s4-trace",
-                badge: "20m Work Trace",
-                title: "Audit AI Run Cost/Confidence Tables & MCP RLS Scoping in Your Work Repo",
-                detail: "Verify why AI actors never overwrite human-edited fields and how PII is masked before prompting."
-              },
-              {
-                id: "s4-spine-ai",
-                badge: "Manual Spine",
-                title: "Hand-Write ai.runs Ledger, off/shadow/suggest/apply Guards, PII Masker & RLS MCP Wrapper",
-                url: "./stages/stage-4-ai-pipelines-and-mcp/SPEC.md",
-                detail: "Guarantee every MCP tool executes inside withActorTrx() under the caller's app_user RLS policy."
-              }
-            ]
-          },
-          {
-            heading: "70% AI Velocity — Spec First, Generate Plumbing, Audit the Diff",
-            kind: "ai",
-            items: [
-              {
-                id: "s4-ai-evals",
-                badge: "AI + Diff Audit",
-                title: "Expand 5 Hand-Written Edge Cases Into a 25-Case Vitest Eval Suite + React Suggestion Chips",
-                detail: "Scaffold MCP transport & Accept/Dismiss UI chips with AI, then audit every permission switch."
-              }
-            ]
-          },
-          {
-            heading: "Monday-to-Friday Career Win & Calm Weekly DSA",
-            kind: "win",
-            items: [
-              {
-                id: "s4-win",
-                badge: "Work Win 04",
-                title: "Ship 1 Production AI Safeguard, Eval Test, Cost Guardrail, or MCP Enhancement at Work",
-                detail: "Plus 1× 20-min Friday practical DSA problem/week (Trees & Graph BFS/DFS for thread/org hierarchies)."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: "stage-5",
-        eyebrow: "Stage 05 · Months 9–11 (Weeks 33–44) · Polyglot Contrast",
-        title: "Go High-Concurrency Ingest Sidecar (Same Postgres DB)",
-        tokens: ["GO NET/HTTP", "GOROUTINES", "PGXPOOL + SQLC", "GO TEST -RACE"],
-        specUrl: "./stages/stage-5-go-concurrency-sidecar/SPEC.md",
-        whySmooth: "No 900-page Go book grind: learn Go syntax via interactive examples + 5 TDD chapters, then add 1 small, blazing-fast webhook ingestion sidecar to BeaconCRM.",
-        clusters: [
-          {
-            heading: "Digestible Hands-On Go Sprint",
-            kind: "study",
-            items: [
-              {
-                id: "s5-gobyex",
-                badge: "Interactive",
-                title: "Go by Example + 5 Targeted Chapters of 'Learn Go with Tests' (Interfaces, Concurrency, Context, HTTP)",
-                url: "https://quii.gitbook.io/learn-go-with-tests",
-                detail: "Practice in ~/go until pointers, slices, channels, select, and explicit error values feel crisp."
-              },
-              {
-                id: "s5-sqlc",
-                badge: "Quickstart",
-                title: "jackc/pgxpool + sqlc Quickstart (Kysely-Style Type-Safe Raw SQL in Go)",
-                url: "https://sqlc.dev/",
-                detail: "Zero ORM magic—compile SQL queries directly into strict Go structs."
-              }
-            ]
-          },
-          {
-            heading: "Manual Spine — Write Your Core Go Sidecar By Hand",
-            kind: "spine",
-            items: [
-              {
-                id: "s5-spine-go",
-                badge: "Manual Spine",
-                title: "Hand-Write Go net/http Ingestor, Bounded Worker Pool (503 Shedding) & Pass 'go test -race'",
-                url: "./stages/stage-5-go-concurrency-sidecar/SPEC.md",
-                detail: "Write into BeaconCRM's Postgres events table with context timeouts and WaitGroup SIGTERM drain."
-              }
-            ]
-          },
-          {
-            heading: "AI Velocity — Benchmark & Containerize",
-            kind: "ai",
-            items: [
-              {
-                id: "s5-ai-k6",
-                badge: "AI + Diff Audit",
-                title: "Generate <25 MB Go Multi-Stage Dockerfile & k6 Burst Load Script Comparing Throughput/RAM",
-                detail: "Add services/go-ingest to BeaconCRM's docker-compose.yml and CI workflow."
-              }
-            ]
-          },
-          {
-            heading: "Monday-to-Friday Career Win",
-            kind: "win",
-            items: [
-              {
-                id: "s5-win",
-                badge: "Work Win 05",
-                title: "Audit TypeScript Services at Work for Unbounded Promise.all Fan-Outs or Missing Timeouts",
-                detail: "Apply Go's bounded concurrency and explicit cancellation discipline to your team's Node APIs."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        id: "stage-6",
-        eyebrow: "Stage 06 · Month 12 (Weeks 45–48) · Career Inflection Point",
-        title: "Live Cloud Deployment, 3 ADRs & Calm Mid-Level Launch",
-        tokens: ["AZURE / CLOUD SHIP", "3 ADRS", "SYSTEM DESIGN", "PROMOTION / INTERVIEWS"],
-        specUrl: "./stages/stage-6-ship-adrs-and-interview-ready/SPEC.md",
-        whySmooth: "Because you built BeaconCRM incrementally from Month 1 and solved 1 practical DSA problem each Friday, Month 12 has zero panic—just deployment, storytelling, and leverage.",
-        clusters: [
-          {
-            heading: "Manual Spine — Architecture Ownership & Storytelling",
-            kind: "spine",
-            items: [
-              {
-                id: "s6-ship",
-                badge: "Cloud Ship",
-                title: "Deploy Unified BeaconCRM (NestJS + React + Go Sidecar + Postgres RLS) Live to Cloud",
-                url: "./stages/stage-6-ship-adrs-and-interview-ready/SPEC.md",
-                detail: "Verify live /health endpoints, non-owner app_user RLS enforcement, and structured trace logs."
-              },
-              {
-                id: "s6-adrs",
-                badge: "3 ADRs",
-                title: "Write 3 Crisp 1-Page ADRs (FORCE RLS Boundary, SKIP LOCKED Outbox, AI Confidence Gates)",
-                url: "./docs/adr/000-template.md",
-                detail: "Proves Mid/Senior decision-making clarity to hiring managers in 3 minutes of reading."
-              }
-            ]
-          },
-          {
-            heading: "Career & Interview Execution",
-            kind: "win",
-            items: [
-              {
-                id: "s6-whiteboard",
-                badge: "Career Launch",
-                title: "25-Min Blank-Canvas System Design Walkthrough + 1-Page Quantified Engineering Resume",
-                url: "https://github.com/donnemartin/system-design-primer",
-                detail: "Combine your 5 documented Work Wins + live dual-runtime BeaconCRM architecture for internal promotion or external Mid-Level offers."
-              }
-            ]
-          }
-        ]
-      }
-    ];
-
-    const KEYS = {
-      DONE: "spine_ai_v2_done",
-      PILLARS: "spine_ai_v2_pillars",
-      THEME: "spine_ai_v2_theme",
-      MINUTES: "spine_ai_v2_minutes",
-      PRS: "spine_ai_v2_audited_prs"
-    };
-
-    let doneState = {};
-    let pillarsState = structuredClone(INITIAL_PILLARS);
-    let loggedMinutes = 0;
-    let auditedPrs = 0;
-    let filterMode = "all";
-    let searchTerm = "";
-
-    function loadStorage() {
-      try {
-        const d = localStorage.getItem(KEYS.DONE);
-        if (d) doneState = JSON.parse(d) || {};
-      } catch (e) {}
-
-      try {
-        const p = localStorage.getItem(KEYS.PILLARS);
-        if (p) {
-          const parsed = JSON.parse(p);
-          if (Array.isArray(parsed) && parsed.length === 4) pillarsState = parsed;
-        }
-      } catch (e) {}
-
-      try {
-        const m = Number(localStorage.getItem(KEYS.MINUTES));
-        if (!Number.isNaN(m) && m >= 0) loggedMinutes = m;
-      } catch (e) {}
-
-      try {
-        const pr = Number(localStorage.getItem(KEYS.PRS));
-        if (!Number.isNaN(pr) && pr >= 0) auditedPrs = pr;
-      } catch (e) {}
-
-      try {
-        const t = localStorage.getItem(KEYS.THEME);
-        if (t === "obsidian" || t === "studio") {
-          document.documentElement.setAttribute("data-theme", t);
-          syncThemeBtn(t);
-        }
-      } catch (e) {}
-    }
-
-    function persistStorage() {
-      try {
-        localStorage.setItem(KEYS.DONE, JSON.stringify(doneState));
-        localStorage.setItem(KEYS.PILLARS, JSON.stringify(pillarsState));
-        localStorage.setItem(KEYS.MINUTES, String(loggedMinutes));
-        localStorage.setItem(KEYS.PRS, String(auditedPrs));
-      } catch (e) {}
-    }
-
-    function syncThemeBtn(theme) {
-      const btn = document.getElementById("themeToggleBtn");
-      if (btn) btn.textContent = theme === "obsidian" ? "Studio Light" : "Obsidian Dark";
-    }
-
-    function esc(s) {
-      return String(s)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function renderPillars() {
-      const grid = document.getElementById("pillarsGrid");
-      grid.innerHTML = pillarsState
-        .map((p, idx) => {
-          const pct = Math.min(100, Math.round((p.score / 5) * 100));
-          return `
-            <div class="pillar-cell">
-              <div class="pillar-top">
-                <h3 class="pillar-name">${esc(p.name)}</h3>
-                <div class="pillar-controls">
-                  <button type="button" class="step-btn" data-pillar-idx="${idx}" data-delta="-0.5" aria-label="Decrease ${esc(p.name)} rating">−</button>
-                  <span>${p.score.toFixed(1)}/5</span>
-                  <button type="button" class="step-btn" data-pillar-idx="${idx}" data-delta="0.5" aria-label="Increase ${esc(p.name)} rating">+</button>
-                </div>
-              </div>
-              <div class="pillar-bar"><div class="pillar-bar-fill" style="width:${pct}%"></div></div>
-              <span class="pillar-target">Baseline: 2.5 · 12-Mo Target: ${p.target.toFixed(1)}</span>
-            </div>
-          `;
-        })
-        .join("");
-    }
-
-    function renderFocusAndPrStats() {
-      const hrs = (loggedMinutes / 60).toFixed(1);
-      document.getElementById("loggedFocusReadout").textContent =
-        loggedMinutes >= 60 ? `${hrs}h spine focus` : `${loggedMinutes}m spine focus`;
-      document.getElementById("auditedPrCountText").textContent =
-        `${auditedPrs} AI PR${auditedPrs === 1 ? "" : "s"} Audited`;
-    }
-
-    function itemMatches(item, kind, stageContext) {
-      const checked = Boolean(doneState[item.id]);
-      if (filterMode === "todo" && checked) return false;
-      if (filterMode === "spine" && kind !== "spine") return false;
-      if (filterMode === "ai" && kind !== "ai") return false;
-      if (filterMode === "win" && kind !== "win") return false;
-
-      if (searchTerm) {
-        const hay = `${item.title} ${item.detail || ""} ${item.badge} ${stageContext}`.toLowerCase();
-        if (!hay.includes(searchTerm)) return false;
-      }
-      return true;
-    }
-
-    function renderStream() {
-      const host = document.getElementById("streamContainer");
-      let out = "";
-      let shownItems = 0;
-
-      STAGES.forEach((stage) => {
-        const stageContext = `${stage.title} ${stage.tokens.join(" ")} ${stage.whySmooth}`;
-        let clustersHtml = "";
-        let sTotal = 0;
-        let sDone = 0;
-        let sShown = 0;
-
-        stage.clusters.forEach((cluster) => {
-          let rowsHtml = "";
-          cluster.items.forEach((item) => {
-            sTotal++;
-            const isDone = Boolean(doneState[item.id]);
-            if (isDone) sDone++;
-
-            if (!itemMatches(item, cluster.kind, stageContext)) return;
-            sShown++;
-            shownItems++;
-
-            const titleMarkup = item.url
-              ? `<a href="${esc(item.url)}" target="_blank" rel="noopener" class="task-title">${esc(item.title)}</a>`
-              : `<span class="task-title">${esc(item.title)}</span>`;
-
-            const kindClass =
-              cluster.kind === "spine"
-                ? "kind-spine"
-                : cluster.kind === "ai"
-                ? "kind-ai"
-                : cluster.kind === "win"
-                ? "kind-win"
-                : "";
-
-            rowsHtml += `
-              <li class="task-row ${kindClass} ${isDone ? "is-completed" : ""}">
-                <input
-                  type="checkbox"
-                  class="task-check"
-                  id="task-${esc(item.id)}"
-                  data-task-id="${esc(item.id)}"
-                  ${isDone ? "checked" : ""}
-                  aria-label="Mark ${esc(item.title)} completed"
-                />
-                <label for="task-${esc(item.id)}" class="task-body">
-                  ${titleMarkup}
-                  <span class="task-kind-pill">${esc(item.badge)}</span>
-                  ${item.detail ? `<div class="task-detail">${esc(item.detail)}</div>` : ""}
-                </label>
-              </li>
-            `;
-          });
-
-          if (rowsHtml) {
-            const headClass =
-              cluster.kind === "spine"
-                ? "is-spine"
-                : cluster.kind === "ai"
-                ? "is-ai"
-                : cluster.kind === "win"
-                ? "is-win"
-                : "";
-            clustersHtml += `
-              <div>
-                <h4 class="cluster-heading ${headClass}">${esc(cluster.heading)}</h4>
-                <ul class="task-list">${rowsHtml}</ul>
-              </div>
-            `;
-          }
-        });
-
-        if (sShown > 0) {
-          const tokensHtml = stage.tokens.map((t) => `<span class="tech-token">${esc(t)}</span>`).join("");
-          out += `
-            <article class="stage-unit" data-collapsed="false" id="${esc(stage.id)}">
-              <button type="button" class="stage-header-btn" aria-expanded="true">
-                <div>
-                  <span class="stage-eyebrow">${esc(stage.eyebrow)}</span>
-                  <h2 class="stage-title">${esc(stage.title)}</h2>
-                  <div class="token-row">${tokensHtml}</div>
-                </div>
-                <div class="stage-meta-right">
-                  <span data-stage-count="${esc(stage.id)}">${sDone}/${sTotal}</span>
-                  <span class="fold-arrow" aria-hidden="true">▾</span>
-                </div>
-              </button>
-              <div class="stage-collapse">
-                <div class="stage-collapse-inner">
-                  <div class="stage-spread">
-                    <div class="transfer-col">
-                      <div class="transfer-brief">
-                        <span class="transfer-label">Why Zero Cliff Here</span>
-                        ${esc(stage.whySmooth)}
-                      </div>
-                      <a class="spec-link-box" href="${esc(stage.specUrl)}" target="_blank" rel="noopener">Open Full Stage SPEC.md →</a>
-                    </div>
-                    <div class="task-clusters">${clustersHtml}</div>
-                  </div>
-                </div>
-              </div>
-            </article>
-          `;
-        }
-      });
-
-      host.innerHTML = out;
-      document.getElementById("emptyBox").classList.toggle("is-shown", shownItems === 0);
-      refreshTelemetry();
-    }
-
-    function refreshTelemetry() {
-      let grandTotal = 0;
-      let grandDone = 0;
-
-      STAGES.forEach((stage) => {
-        let sTotal = 0;
-        let sDone = 0;
-        stage.clusters.forEach((c) => {
-          c.items.forEach((it) => {
-            grandTotal++;
-            sTotal++;
-            if (doneState[it.id]) {
-              grandDone++;
-              sDone++;
-            }
-          });
-        });
-        const stageBadge = document.querySelector(`[data-stage-count="${stage.id}"]`);
-        if (stageBadge) stageBadge.textContent = `${sDone}/${sTotal}`;
-        const navBadge = document.querySelector(`[data-nav-count="${stage.id}"]`);
-        if (navBadge) navBadge.textContent = `${sDone}/${sTotal}`;
-      });
-
-      const pct = grandTotal > 0 ? Math.round((grandDone / grandTotal) * 100) : 0;
-      document.getElementById("overallPct").textContent = `${pct}%`;
-      document.getElementById("overallFill").style.width = `${pct}%`;
-      document.getElementById("overallBar").setAttribute("aria-valuenow", String(pct));
-      document.getElementById("overallCountText").textContent =
-        `${grandDone} of ${grandTotal} progressive steps completed.`;
-    }
-
-    // Daily 5-Point AI PR Diff Gate
-    document.getElementById("prGateGrid").addEventListener("change", (e) => {
-      const chk = e.target;
-      if (chk && chk.classList.contains("pr-gate-chk")) {
-        const lbl = chk.closest(".pr-gate-item");
-        if (lbl) lbl.classList.toggle("is-checked", chk.checked);
-      }
-    });
-
-    document.getElementById("logPrAuditBtn").addEventListener("click", () => {
-      const boxes = [...document.querySelectorAll(".pr-gate-chk")];
-      const allChecked = boxes.every((b) => b.checked);
-      if (!allChecked) {
-        alert("Verify all 5 diff audit gates before logging the PR!");
-        return;
-      }
-      auditedPrs++;
-      persistStorage();
-      renderFocusAndPrStats();
-      boxes.forEach((b) => {
-        b.checked = false;
-        const lbl = b.closest(".pr-gate-item");
-        if (lbl) lbl.classList.remove("is-checked");
-      });
-    });
-
-    // Checkboxes & Accordion Delegation
-    document.getElementById("streamContainer").addEventListener("change", (e) => {
-      const el = e.target;
-      if (el && el.classList.contains("task-check")) {
-        const id = el.getAttribute("data-task-id");
-        if (el.checked) doneState[id] = true;
-        else delete doneState[id];
-        persistStorage();
-
-        const row = el.closest(".task-row");
-        if (row) row.classList.toggle("is-completed", el.checked);
-
-        if (filterMode === "todo") renderStream();
-        else refreshTelemetry();
-      }
-    });
-
-    document.getElementById("streamContainer").addEventListener("click", (e) => {
-      const btn = e.target.closest(".stage-header-btn");
-      if (!btn) return;
-      const unit = btn.closest(".stage-unit");
-      const collapsed = unit.getAttribute("data-collapsed") === "true";
-      unit.setAttribute("data-collapsed", collapsed ? "false" : "true");
-      btn.setAttribute("aria-expanded", collapsed ? "true" : "false");
-    });
-
-    // Pillar Steppers
-    document.getElementById("pillarsGrid").addEventListener("click", (e) => {
-      const btn = e.target.closest(".step-btn");
-      if (!btn) return;
-      const idx = Number(btn.getAttribute("data-pillar-idx"));
-      const delta = Number(btn.getAttribute("data-delta"));
-      if (!pillarsState[idx]) return;
-      pillarsState[idx].score = Math.max(1.0, Math.min(5.0, pillarsState[idx].score + delta));
-      persistStorage();
-      renderPillars();
-    });
-
-    // Search & Filter Chips
-    document.getElementById("queryInput").addEventListener("input", (e) => {
-      searchTerm = e.target.value.trim().toLowerCase();
-      renderStream();
-    });
-
-    document.querySelectorAll(".filter-chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        filterMode = chip.getAttribute("data-mode");
-        document.querySelectorAll(".filter-chip").forEach((c) =>
-          c.setAttribute("aria-pressed", c === chip ? "true" : "false")
-        );
-        renderStream();
-      });
-    });
-
-    document.getElementById("clearFiltersBtn").addEventListener("click", () => {
-      searchTerm = "";
-      filterMode = "all";
-      document.getElementById("queryInput").value = "";
-      document.querySelectorAll(".filter-chip").forEach((c) =>
-        c.setAttribute("aria-pressed", c.getAttribute("data-mode") === "all" ? "true" : "false")
-      );
-      renderStream();
-    });
-
-    // Collapse / Expand All
-    let foldedAll = false;
-    document.getElementById("foldAllBtn").addEventListener("click", (e) => {
-      foldedAll = !foldedAll;
-      document.querySelectorAll(".stage-unit").forEach((u) => {
-        u.setAttribute("data-collapsed", foldedAll ? "true" : "false");
-        const b = u.querySelector(".stage-header-btn");
-        if (b) b.setAttribute("aria-expanded", foldedAll ? "false" : "true");
-      });
-      e.currentTarget.textContent = foldedAll ? "Expand All" : "Collapse All";
-    });
-
-    // Theme Switcher
-    document.getElementById("themeToggleBtn").addEventListener("click", () => {
-      const cur = document.documentElement.getAttribute("data-theme") || "obsidian";
-      const next = cur === "obsidian" ? "studio" : "obsidian";
-      document.documentElement.setAttribute("data-theme", next);
-      syncThemeBtn(next);
-      try {
-        localStorage.setItem(KEYS.THEME, next);
-      } catch (e) {}
-    });
-
-    // Print
-    document.getElementById("printPageBtn").addEventListener("click", () => window.print());
-
-    // Manual Spine Focus Timer
-    const BASE_TITLE = document.title;
-    let timerInterval = null;
-    let remainingSec = 45 * 60;
-    let activePresetMin = 45;
-
-    function formatClock(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
-
-    function updateTimerUI(running) {
-      document.getElementById("timerDisplay").textContent = formatClock(remainingSec);
-      document.getElementById("timerCluster").classList.toggle("is-running", running);
-      document.getElementById("monkBanner").classList.toggle("is-active", running);
-      document.getElementById("timerStartBtn").textContent = running ? "Pause" : "Start Focus";
-      document.title = running ? `[${formatClock(remainingSec)} SPINE] ${BASE_TITLE}` : BASE_TITLE;
-    }
-
-    document.getElementById("timerPreset").addEventListener("change", (e) => {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-      activePresetMin = Number(e.target.value) || 45;
-      remainingSec = activePresetMin * 60;
-      updateTimerUI(false);
-    });
-
-    document.getElementById("timerStartBtn").addEventListener("click", () => {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-        updateTimerUI(false);
-        return;
-      }
-      updateTimerUI(true);
-      timerInterval = setInterval(() => {
-        remainingSec--;
-        if (remainingSec > 0 && remainingSec % 60 === 0) {
-          loggedMinutes++;
-          persistStorage();
-          renderFocusAndPrStats();
-        }
-        if (remainingSec <= 0) {
-          clearInterval(timerInterval);
-          timerInterval = null;
-          loggedMinutes++;
-          persistStorage();
-          renderFocusAndPrStats();
-          remainingSec = activePresetMin * 60;
-          updateTimerUI(false);
-          document.getElementById("timerDisplay").textContent = "DONE";
-        } else {
-          updateTimerUI(true);
-        }
-      }, 1000);
-    });
-
-    document.getElementById("timerResetBtn").addEventListener("click", () => {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-      remainingSec = activePresetMin * 60;
-      updateTimerUI(false);
-    });
-
-    // Export / Import Backup JSON
-    document.getElementById("backupBtn").addEventListener("click", () => {
-      const data = JSON.stringify(
-        {
-          version: 2,
-          exportedAt: new Date().toISOString(),
-          done: doneState,
-          pillars: pillarsState,
-          loggedMinutes,
-          auditedPrs
-        },
-        null,
-        2
-      );
-      const blob = new Blob([data], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "spine-ai-roadmap-v2-progress.json";
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    document.getElementById("restoreBtn").addEventListener("click", () => {
-      document.getElementById("restoreInput").click();
-    });
-
-    document.getElementById("restoreInput").addEventListener("change", (e) => {
-      const f = e.target.files && e.target.files[0];
-      if (!f) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result));
-          if (parsed && typeof parsed.done === "object") doneState = parsed.done;
-          if (parsed && Array.isArray(parsed.pillars) && parsed.pillars.length === 4) {
-            pillarsState = parsed.pillars;
-          }
-          if (parsed && typeof parsed.loggedMinutes === "number") loggedMinutes = parsed.loggedMinutes;
-          if (parsed && typeof parsed.auditedPrs === "number") auditedPrs = parsed.auditedPrs;
-          persistStorage();
-          renderPillars();
-          renderFocusAndPrStats();
-          renderStream();
-        } catch (err) {
-          alert("Invalid backup JSON file.");
-        }
-      };
-      reader.readAsText(f);
-      e.target.value = "";
-    });
-
-    // Reset All
-    document.getElementById("wipeProgressBtn").addEventListener("click", () => {
-      if (confirm("Reset all checked stages, pillar scores, audited PRs, and focus minutes?")) {
-        doneState = {};
-        pillarsState = structuredClone(INITIAL_PILLARS);
-        loggedMinutes = 0;
-        auditedPrs = 0;
-        persistStorage();
-        renderPillars();
-        renderFocusAndPrStats();
-        renderStream();
-      }
-    });
-
-    loadStorage();
-    renderPillars();
-    renderFocusAndPrStats();
-    renderStream();
-  </script>
+  <script src="./scripts/scenarios.js"></script>
+  <script src="./scripts/engine.js"></script>
+  <script src="./scripts/audio.js"></script>
+  <script src="./scripts/ui.js"></script>
 </body>
 </html>
