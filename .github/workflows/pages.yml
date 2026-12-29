@@ -1,4 +1,4 @@
-name: Deploy Interactive Roadmap to GitHub Pages
+name: Deploy Yggdrasil of Systems RPG to GitHub Pages
 
 on:
   push:
@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  build-and-deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -23,18 +23,23 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Setup Node 22 & Run Automated Game Verification
+      - name: Setup Node 22
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Verify Unit & E2E Suite
-        run: node --test tests/spineforge.test.js
+          cache: "npm"
+      - name: Install Dependencies
+        run: npm ci
+      - name: Typecheck & Run Curriculum Verification Suite
+        run: npx tsc --noEmit -p tsconfig.json && npm test
+      - name: Build Production Bundle
+        run: npm run build
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Upload artifact
+      - name: Upload dist artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "./dist"
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

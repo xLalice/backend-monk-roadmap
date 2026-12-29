@@ -1,0 +1,88 @@
+import type { RealmDefinition } from '../types/game';
+
+export const REALMS: RealmDefinition[] = [
+  {
+    id: 'realm-1-network',
+    numeral: 'I',
+    name: 'Network, Linux & Edge Gateways',
+    shortName: 'Network & Linux',
+    weaponTitle: 'DRAUPNIR CONDUITS // PACKET & KERNEL',
+    gameIcon: 'lighthouse',
+    bannerArt: './assets/art/realm-1-network.jpg',
+    accentHex: '#d4a24c',
+    branches: ['PROTOCOLS & WIRE', 'LINUX & GIT SPINE', 'EDGE & PROXIES'],
+    description:
+      'Master the bare-metal wire beneath every backend: DNS resolution, TCP/TLS handshakes, HTTP/1.1–3 semantics, Linux processes/sockets, Git object internals, and Nginx/Caddy reverse-proxy shielding.',
+    bossId: 'boss-1-maelstrom',
+  },
+  {
+    id: 'realm-2-data',
+    numeral: 'II',
+    name: 'Data Engine, FORCE RLS & Distributed Storage',
+    shortName: 'Postgres & Storage',
+    weaponTitle: 'LEVIATHAN VAULT // POSTGRES 18 & CACHE',
+    gameIcon: 'locked-fortress',
+    bannerArt: './assets/art/realm-2-data.jpg',
+    accentHex: '#e09f3e',
+    branches: ['INDEXES & KYSELY TRX', 'FORCE RLS & LOCKS', 'REDIS, REPLICATION & CAP'],
+    description:
+      'Forge unbreakable storage invariants in BeaconCRM: composite B-Tree/GIN indexing, EXPLAIN (ANALYZE, BUFFERS), Kysely Trx boundaries, dual-role Postgres 18 FORCE RLS, Redis eviction strategies, read replicas, sharding, and CAP trade-offs.',
+    bossId: 'boss-2-leviathan',
+  },
+  {
+    id: 'realm-3-apis',
+    numeral: 'III',
+    name: 'APIs, Security & Distributed Messaging',
+    shortName: 'APIs & Messaging',
+    weaponTitle: 'BIFROST CONTRACTS // AUTH & BROKERS',
+    gameIcon: 'bridge',
+    bannerArt: './assets/art/realm-3-apis.jpg',
+    accentHex: '#c9963b',
+    branches: ['CONTRACTS & REALTIME', 'AUTH & OWASP WARDS', 'OUTBOX, KAFKA & DDD'],
+    description:
+      'Command synchronous and asynchronous boundaries: REST/RFC 9457, OpenAPI, gRPC, WebSockets/SSE, React-API seam cancellation, OWASP Top 10, JWT/OAuth 2.1 PKCE, SKIP LOCKED Transactional Outbox vs Kafka/RabbitMQ, and DDD/12-Factor modularity.',
+    bossId: 'boss-3-chimera',
+  },
+  {
+    id: 'realm-4-go',
+    numeral: 'IV',
+    name: 'Polyglot Go High-Concurrency Sidecar',
+    shortName: 'Go Concurrency',
+    weaponTitle: 'MJOLNIR CHANNELS // GO & PGXPOOL',
+    gameIcon: 'anvil-impact',
+    bannerArt: './assets/art/realm-4-go.jpg',
+    accentHex: '#56b4d3',
+    branches: ['GO VALUE & MEMORY', 'GOROUTINES & SELECT', 'PGXPOOL & BACKPRESSURE'],
+    description:
+      'Step outside single-threaded JavaScript by building BeaconCRM’s compiled Go ingestion sidecar: interfaces, explicit error values, bounded worker goroutine pools, select channels, context deadlines, sqlc/pgxpool, 503 load shedding, and go test -race.',
+    bossId: 'boss-4-hydra',
+  },
+  {
+    id: 'realm-5-sre',
+    numeral: 'V',
+    name: 'Site Reliability, Observability & Cloud Ops',
+    shortName: 'SRE & Cloud Ops',
+    weaponTitle: 'HEIMDALL ASTROLABE // SLO & CHAOS',
+    gameIcon: 'watchtower',
+    bannerArt: './assets/art/realm-5-sre.svg',
+    accentHex: '#e07a5f',
+    branches: ['CONTAINERS & IAC', 'OTEL, SLOS & BUDGETS', 'RESILIENCE & INCIDENTS'],
+    description:
+      'Operate production systems without fear: multi-stage <150MB Dockerfiles, GitHub Actions CI/CD, Terraform IaC, OpenTelemetry distributed tracing, Prometheus/Grafana SLIs/SLOs & Error Budgets, Circuit Breakers, token-bucket rate limiters, Chaos drills, and blameless RCAs.',
+    bossId: 'boss-5-titan',
+  },
+  {
+    id: 'realm-6-agents',
+    numeral: 'VI',
+    name: 'AI Agent Automations, Evals & MCP',
+    shortName: 'AI Agent Systems',
+    weaponTitle: 'ODIN AUTOMATA // MCP & SRE AGENTS',
+    gameIcon: 'clockwork',
+    bannerArt: './assets/art/realm-6-agents.svg',
+    accentHex: '#6bd4a8',
+    branches: ['AGENT LOOPS & TOOLS', 'MEMORY, RAG & MCP', 'EVALS, GUARDS & SRE BOTS'],
+    description:
+      'Engineer production-grade autonomous systems: Reason-Act-Observe loops, sandboxed tool schemas, Shadow/Suggest/Apply human-precedence ledgers, pgvector hybrid RAG memory, Remote OAuth 2.1 MCP servers, regression eval harnesses, PII/injection shields, and autonomous SRE/CI agents.',
+    bossId: 'boss-6-basilisk',
+  },
+];

@@ -1,0 +1,16 @@
+{
+  "version": 4,
+  "updatedAt": "2026-12-28T15:50:00.000Z",
+  "playerName": "Backend Monk",
+  "spineXp": 0,
+  "goldSeals": 0,
+  "corruption": 0,
+  "manualActionsCount": 0,
+  "aiAssistedActionsCount": 0,
+  "focusMinutes": 0,
+  "unlockedNodes": {},
+  "proofs": {},
+  "defeatedBosses": {},
+  "sfxMuted": false,
+  "musicMuted": false
+}

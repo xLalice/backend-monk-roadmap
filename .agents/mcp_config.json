@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "game-assets": {
+      "command": "npx",
+      "args": ["-y", "game-assets-mcp"],
+      "env": {
+        "GAME_ASSETS_SOURCE": "Rare-Works/game-assets",
+        "GAME_ASSETS_LICENSE_FILTER": "CC0"
+      }
+    }
+  }
+}
