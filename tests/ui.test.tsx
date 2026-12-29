@@ -109,6 +109,73 @@ describe('Yggdrasil of Systems UI E2E Suite', () => {
     container.remove();
   });
 
+  it('opens the 7-Step DNS Game on r1-dns and completes the Cutover Time-Machine drill', async () => {
+    await act(async () => {
+      root.render(<App />);
+    });
+
+    const gameBtn = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('Play 7-Step DNS Game')
+    ) as HTMLButtonElement | undefined;
+    expect(gameBtn).toBeDefined();
+
+    await act(async () => {
+      gameBtn!.click();
+    });
+    expect(container.textContent).toContain('01 · Context: The 24-Hour BeaconCRM Cutover Incident');
+
+    // Step 04 -> Level 3 Cutover Time-Machine
+    const drillsTab = Array.from(container.querySelectorAll('.dns-step-pill')).find((b) =>
+      b.textContent?.includes('Scaffolded Drills')
+    ) as HTMLButtonElement | undefined;
+    await act(async () => {
+      drillsTab!.click();
+    });
+
+    const l3Btn = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('L3 · Applied')
+    ) as HTMLButtonElement | undefined;
+    await act(async () => {
+      l3Btn!.click();
+    });
+
+    // Lower TTL at T-48h, jump to T-0 Launch, Swap A Record -> verify clean transition at T+1h
+    const lowerBtn = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('Lower TTL → 60s')
+    ) as HTMLButtonElement | undefined;
+    await act(async () => {
+      lowerBtn!.click();
+    });
+
+    const t0Btn = Array.from(container.querySelectorAll('.dns-cutover-timeline button')).find((b) =>
+      b.textContent?.includes('T-0 Launch')
+    ) as HTMLButtonElement | undefined;
+    await act(async () => {
+      t0Btn!.click();
+    });
+
+    const swapBtn = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('Swap A Record → NEW IP')
+    ) as HTMLButtonElement | undefined;
+    await act(async () => {
+      swapBtn!.click();
+    });
+
+    const t1hBtn = Array.from(container.querySelectorAll('.dns-cutover-timeline button')).find((b) =>
+      b.textContent?.includes('T+1h')
+    ) as HTMLButtonElement | undefined;
+    await act(async () => {
+      t1hBtn!.click();
+    });
+
+    expect(container.textContent).toContain('98% traffic');
+
+    await act(async () => {
+      root.unmount();
+    });
+    container.remove();
+  });
+
   it('starts and pauses the Monk Ritual Focus Timer', async () => {
     await act(async () => {
       root.render(<App />);

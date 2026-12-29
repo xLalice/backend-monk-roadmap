@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { executeMicroLab, verifyGitHubProofUrl, type MicroLabRunResult } from '../engine/runners';
 import { soundEngine } from '../engine/audio/soundEngine';
 import { CodeEditor } from './CodeEditor';
+import { DnsResolutionGame } from './DnsResolutionGame';
 import type {
   MicroLabSpec,
   NodeUnlockState,
@@ -10,7 +11,7 @@ import type {
   SkillNode,
 } from '../types/game';
 
-export type ProofModalTab = 'lab' | 'oral' | 'gold';
+export type ProofModalTab = 'guide' | 'lab' | 'oral' | 'gold';
 
 export interface ProofTrialModalProps {
   node: SkillNode;
@@ -516,8 +517,20 @@ export const ProofTrialModal: React.FC<ProofTrialModalProps> = ({
           </button>
         </div>
 
-        {/* 3 Carved Forge Tabs */}
+        {/* Carved Forge Tabs */}
         <div className="gow-modal-tabs" role="tablist">
+          {node.id === 'r1-dns' && (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'guide'}
+              className={`gow-modal-tab ${activeTab === 'guide' ? 'is-active' : ''}`}
+              onClick={() => setActiveTab('guide')}
+            >
+              <span>🧭</span>
+              <span>7-Step DNS Game</span>
+            </button>
+          )}
           <button
             type="button"
             role="tab"
@@ -552,6 +565,14 @@ export const ProofTrialModal: React.FC<ProofTrialModalProps> = ({
 
         {/* Modal Body */}
         <div className="gow-modal-body">
+          {/* ===================== OPTIONAL 7-STEP INTERACTIVE GAME ===================== */}
+          {activeTab === 'guide' && node.id === 'r1-dns' && (
+            <DnsResolutionGame
+              onJumpToChallenge={() => setActiveTab('lab')}
+              onJumpToGold={() => setActiveTab('gold')}
+            />
+          )}
+
           {/* ===================== TAB 1: MICRO-LAB ===================== */}
           {activeTab === 'lab' && (
             <>

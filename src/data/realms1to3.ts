@@ -26,8 +26,8 @@ export const REALMS_1_TO_3_NODES: SkillNode[] = [
       'Production cutovers fail for hours when engineers forget to lower TTLs beforehand, accidentally mix CNAME with apex MX/TXT records, or skip CAA certificate guards. Reading and authoring raw zone files prevents silent DNS outages.',
     skillLabourTask:
       'Run `dig +trace` and `dig +nocmd +noall +answer` against BeaconCRM’s staging domain, then document a zero-downtime DNS cutover checklist (pre-lower TTL to 60s, swap record, restore TTL to 3600s).',
-    docUrl: 'https://www.cloudflare.com/learning/dns/what-is-dns/',
-    docLabel: 'Cloudflare Learning: DNS & Record Types',
+    docUrl: 'https://messwithdns.net/',
+    docLabel: 'Mess With DNS (Julia Evans Interactive Sandbox)',
     bronzeTrial: {
       runner: 'infra-sim',
       title: 'Fix the BeaconCRM Migration Zone File',

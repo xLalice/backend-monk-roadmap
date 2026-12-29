@@ -16,7 +16,7 @@ export interface RightInspectorPanelProps {
   allNodes: SkillNode[];
   save: PlayerSaveState;
   agyConnected: boolean;
-  onOpenProofModal: (node: SkillNode, initialTab: 'lab' | 'oral' | 'gold') => void;
+  onOpenProofModal: (node: SkillNode, initialTab: 'guide' | 'lab' | 'oral' | 'gold') => void;
   onEnterBossArena: (boss: BossRaidDefinition, practiceMode: boolean) => void;
   onSelectNodeById?: (nodeId: string) => void;
   mobileOpen?: boolean;
@@ -534,6 +534,15 @@ export const RightInspectorPanel: React.FC<RightInspectorPanelProps> = ({
 
         {state === 'revealed' && (
           <>
+            {node.id === 'r1-dns' && (
+              <button
+                type="button"
+                className="gow-btn gow-btn-sm gow-btn-full"
+                onClick={() => onOpenProofModal(node, 'guide')}
+              >
+                🧭 Play 7-Step DNS Game &amp; Cutover Sim
+              </button>
+            )}
             <button
               type="button"
               className="gow-btn gow-btn-gold gow-btn-full"

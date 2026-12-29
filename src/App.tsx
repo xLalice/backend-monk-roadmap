@@ -38,7 +38,7 @@ export const App: React.FC = () => {
 
   const [proofModal, setProofModal] = useState<{
     node: SkillNode;
-    tab: 'lab' | 'oral' | 'gold';
+    tab: 'guide' | 'lab' | 'oral' | 'gold';
   } | null>(null);
 
   const [activeBossRaid, setActiveBossRaid] = useState<{
