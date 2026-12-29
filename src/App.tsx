@@ -23,6 +23,7 @@ import { RightInspectorPanel } from './components/RightInspectorPanel';
 import { ProofTrialModal } from './components/ProofTrialModal';
 import { BossRaidArena } from './components/BossRaidArena';
 import { BragDocModal } from './components/BragDocModal';
+import { RuneFinderModal } from './components/RuneFinderModal';
 import type { BossRaidDefinition, PlayerSaveState, RealmId, SkillNode } from './types/game';
 
 export const App: React.FC = () => {
@@ -46,7 +47,33 @@ export const App: React.FC = () => {
   } | null>(null);
 
   const [bragDocOpen, setBragDocOpen] = useState<boolean>(false);
+  const [runeFinderOpen, setRuneFinderOpen] = useState<boolean>(false);
   const [mobileInspectorOpen, setMobileInspectorOpen] = useState<boolean>(false);
+
+  // Global Cmd+K / Ctrl+K / '/' Rune Finder shortcut
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setRuneFinderOpen((v) => !v);
+        return;
+      }
+      if (e.key === '/' && !proofModal && !activeBossRaid && !bragDocOpen) {
+        const tag = ((e.target as HTMLElement | null)?.tagName || '').toUpperCase();
+        const isEditable =
+          tag === 'INPUT' ||
+          tag === 'TEXTAREA' ||
+          tag === 'SELECT' ||
+          (e.target as HTMLElement | null)?.isContentEditable;
+        if (!isEditable) {
+          e.preventDefault();
+          setRuneFinderOpen(true);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [proofModal, activeBossRaid, bragDocOpen]);
 
   // Sync audio mute state
   useEffect(() => {
@@ -219,6 +246,19 @@ export const App: React.FC = () => {
     commitSaveUpdate((prev) => ({ ...prev, musicMuted: !prev.musicMuted }));
   }, [commitSaveUpdate]);
 
+  const handleLogFocusMinute = useCallback(
+    (minutesDelta: number, completedBonusXp = 0) => {
+      commitSaveUpdate((prev) => ({
+        ...prev,
+        updatedAt: new Date().toISOString(),
+        focusMinutes: prev.focusMinutes + minutesDelta,
+        spineXp: prev.spineXp + minutesDelta * 3 + completedBonusXp,
+        corruption: Math.max(0, prev.corruption - (completedBonusXp > 0 ? 15 : 0)),
+      }));
+    },
+    [commitSaveUpdate]
+  );
+
   return (
     <div className="gow-app-shell">
       <TopRpgHud
@@ -228,6 +268,8 @@ export const App: React.FC = () => {
         onSyncCloud={handleSyncCloud}
         syncingCloud={syncingCloud}
         onOpenBragDoc={() => setBragDocOpen(true)}
+        onOpenRuneFinder={() => setRuneFinderOpen(true)}
+        onLogFocusMinute={handleLogFocusMinute}
         onToggleSfx={handleToggleSfx}
         onToggleMusic={handleToggleMusic}
         onOpenMobileInspector={() => setMobileInspectorOpen(true)}
@@ -312,6 +354,21 @@ export const App: React.FC = () => {
           }}
           onToggleSfx={handleToggleSfx}
           onToggleMusic={handleToggleMusic}
+        />
+      )}
+
+      {runeFinderOpen && (
+        <RuneFinderModal
+          realms={ALL_REALMS}
+          nodes={ALL_SKILL_NODES}
+          bosses={ALL_BOSS_RAIDS}
+          save={save}
+          onSelectNode={handleSelectNodeById}
+          onSelectBoss={(bossId, realmId) => {
+            setActiveRealmId(realmId);
+            setSelectedId(bossId);
+          }}
+          onClose={() => setRuneFinderOpen(false)}
         />
       )}
 

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { GameIconRune } from './GameIconRune';
+import { FIVE_POINT_AUDIT_GATES, REALM_SPEC_BRIEFS } from '../data/stageSpecs';
 import { canChallengeBoss, getNodeState } from '../engine/store';
 import type {
   BossRaidDefinition,
@@ -477,6 +478,32 @@ export const RightInspectorPanel: React.FC<RightInspectorPanelProps> = ({
             </div>
           </section>
         )}
+
+        <section>
+          <details className="gow-spec-details">
+            <summary className="gow-spec-summary">
+              <span>◆ BeaconCRM Stage Spec &amp; 5-Point Diff Gate</span>
+              <span className="gow-spec-chevron">▾</span>
+            </summary>
+            <div className="gow-spec-body">
+              <div className="gow-spec-tag">{REALM_SPEC_BRIEFS[realm.id].stageLabel}</div>
+              <div className="gow-spec-sub">30% Manual Spine</div>
+              <ul>
+                {REALM_SPEC_BRIEFS[realm.id].manualSpineBullets.map((b, i) => (
+                  <li key={i}>{b}</li>
+                ))}
+              </ul>
+              <div className="gow-spec-sub">Work Win Target</div>
+              <p>{REALM_SPEC_BRIEFS[realm.id].workWin}</p>
+              <div className="gow-spec-sub">5-Point AI PR Diff Gate</div>
+              <ul>
+                {FIVE_POINT_AUDIT_GATES.map((g, i) => (
+                  <li key={i}>{g}</li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        </section>
 
         <section>
           <a

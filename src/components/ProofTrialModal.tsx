@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { executeMicroLab, verifyGitHubProofUrl, type MicroLabRunResult } from '../engine/runners';
 import { soundEngine } from '../engine/audio/soundEngine';
+import { CodeEditor } from './CodeEditor';
 import type {
   MicroLabSpec,
   NodeUnlockState,
@@ -568,18 +569,24 @@ export const ProofTrialModal: React.FC<ProofTrialModalProps> = ({
               </div>
 
               <div>
-                <label htmlFor="bronze-lab-editor" className="gow-label">
-                  Trial Code Editor (Tab indents · Ctrl+Enter executes)
+                <label className="gow-label">
+                  Trial Code Editor (CodeMirror 6 · Tab indents · Ctrl+Enter executes)
                 </label>
-                <textarea
-                  id="bronze-lab-editor"
-                  className="gow-code-editor"
-                  value={labCode}
-                  onChange={(e) => setLabCode(e.target.value)}
-                  onKeyDown={(e) =>
-                    handleCodeTabIndent(e, labCode, setLabCode, () => void handleRunLab())
+                <CodeEditor
+                  ariaLabel="Bronze Proof Trial Code Editor"
+                  language={
+                    node.bronzeTrial.runner === 'pglite-sql'
+                      ? 'sql'
+                      : node.bronzeTrial.runner === 'go-compile'
+                        ? 'go'
+                        : node.bronzeTrial.runner === 'infra-sim'
+                          ? 'conf'
+                          : 'typescript'
                   }
-                  spellCheck={false}
+                  value={labCode}
+                  onChange={setLabCode}
+                  onExecuteShortcut={() => void handleRunLab()}
+                  minHeight="250px"
                 />
               </div>
 
@@ -945,16 +952,22 @@ export const ProofTrialModal: React.FC<ProofTrialModalProps> = ({
 
                   {(hcPhase === 'active' || hcPhase === 'passed') && (
                     <>
-                      <textarea
-                        className="gow-code-editor"
-                        style={{ minHeight: 200 }}
+                      <CodeEditor
+                        ariaLabel="Hardcore Gold Trial Code Editor"
+                        language={
+                          node.bronzeTrial.runner === 'pglite-sql'
+                            ? 'sql'
+                            : node.bronzeTrial.runner === 'go-compile'
+                              ? 'go'
+                              : node.bronzeTrial.runner === 'infra-sim'
+                                ? 'conf'
+                                : 'typescript'
+                        }
                         value={hcCode}
                         readOnly={hcPhase === 'passed'}
-                        onChange={(e) => setHcCode(e.target.value)}
-                        onKeyDown={(e) =>
-                          handleCodeTabIndent(e, hcCode, setHcCode, () => void handleRunHardcore())
-                        }
-                        spellCheck={false}
+                        onChange={setHcCode}
+                        onExecuteShortcut={() => void handleRunHardcore()}
+                        minHeight="200px"
                       />
 
                       <div className="gow-trial-toolbar">

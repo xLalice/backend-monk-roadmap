@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { GameIconRune } from './GameIconRune';
+import { FocusTimerWidget } from './FocusTimerWidget';
 import { compute3070Equilibrium, resolveCharacterRank } from '../engine/store';
 import { soundEngine } from '../engine/audio/soundEngine';
 import type { PlayerSaveState, RealmDefinition } from '../types/game';
@@ -11,6 +12,8 @@ export interface TopRpgHudProps {
   onSyncCloud?: () => Promise<void> | void;
   syncingCloud?: boolean;
   onOpenBragDoc: () => void;
+  onOpenRuneFinder?: () => void;
+  onLogFocusMinute?: (minutesDelta: number, completedBonusXp?: number) => void;
   onToggleSfx: () => void;
   onToggleMusic: () => void;
   onOpenMobileInspector?: () => void;
@@ -23,6 +26,8 @@ export const TopRpgHud: React.FC<TopRpgHudProps> = ({
   onSyncCloud,
   syncingCloud = false,
   onOpenBragDoc,
+  onOpenRuneFinder,
+  onLogFocusMinute,
   onToggleSfx,
   onToggleMusic,
   onOpenMobileInspector,
@@ -158,8 +163,26 @@ export const TopRpgHud: React.FC<TopRpgHudProps> = ({
         </div>
       </div>
 
-      {/* Far-Right: Bridge Mode, Cloud Sync, Ledger & Audio Controls */}
+      {/* Far-Right: Focus Timer, Rune Finder, Bridge Mode, Cloud Sync, Ledger & Audio */}
       <div className="gow-hud-right">
+        {onLogFocusMinute && (
+          <FocusTimerWidget
+            totalFocusMinutes={save.focusMinutes}
+            onLogMinute={onLogFocusMinute}
+          />
+        )}
+
+        {onOpenRuneFinder && (
+          <button
+            type="button"
+            className="gow-btn gow-btn-sm"
+            onClick={onOpenRuneFinder}
+            title="Search all 84 runes & 6 bosses (Cmd+K / Ctrl+K)"
+          >
+            ⌘K Find
+          </button>
+        )}
+
         <span
           className={`gow-mode-pill ${agyConnected ? 'is-agy' : ''}`}
           title={

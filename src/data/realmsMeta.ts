@@ -44,27 +44,13 @@ export const REALMS: RealmDefinition[] = [
     bossId: 'boss-3-chimera',
   },
   {
-    id: 'realm-4-go',
-    numeral: 'IV',
-    name: 'Polyglot Go High-Concurrency Sidecar',
-    shortName: 'Go Concurrency',
-    weaponTitle: 'MJOLNIR CHANNELS // GO & PGXPOOL',
-    gameIcon: 'anvil-impact',
-    bannerArt: './assets/art/realm-4-go.jpg',
-    accentHex: '#56b4d3',
-    branches: ['GO VALUE & MEMORY', 'GOROUTINES & SELECT', 'PGXPOOL & BACKPRESSURE'],
-    description:
-      'Step outside single-threaded JavaScript by building BeaconCRM’s compiled Go ingestion sidecar: interfaces, explicit error values, bounded worker goroutine pools, select channels, context deadlines, sqlc/pgxpool, 503 load shedding, and go test -race.',
-    bossId: 'boss-4-hydra',
-  },
-  {
     id: 'realm-5-sre',
-    numeral: 'V',
+    numeral: 'IV',
     name: 'Site Reliability, Observability & Cloud Ops',
     shortName: 'SRE & Cloud Ops',
     weaponTitle: 'HEIMDALL ASTROLABE // SLO & CHAOS',
     gameIcon: 'watchtower',
-    bannerArt: './assets/art/realm-5-sre.svg',
+    bannerArt: './assets/art/realm-5-sre.jpg',
     accentHex: '#e07a5f',
     branches: ['CONTAINERS & IAC', 'OTEL, SLOS & BUDGETS', 'RESILIENCE & INCIDENTS'],
     description:
@@ -73,7 +59,7 @@ export const REALMS: RealmDefinition[] = [
   },
   {
     id: 'realm-6-agents',
-    numeral: 'VI',
+    numeral: 'V',
     name: 'AI Agent Automations, Evals & MCP',
     shortName: 'AI Agent Systems',
     weaponTitle: 'ODIN AUTOMATA // MCP & SRE AGENTS',
@@ -84,5 +70,19 @@ export const REALMS: RealmDefinition[] = [
     description:
       'Engineer production-grade autonomous systems: Reason-Act-Observe loops, sandboxed tool schemas, Shadow/Suggest/Apply human-precedence ledgers, pgvector hybrid RAG memory, Remote OAuth 2.1 MCP servers, regression eval harnesses, PII/injection shields, and autonomous SRE/CI agents.',
     bossId: 'boss-6-basilisk',
+  },
+  {
+    id: 'realm-4-go',
+    numeral: 'VI',
+    name: 'Polyglot Go High-Concurrency Sidecar',
+    shortName: 'Go Concurrency',
+    weaponTitle: 'MJOLNIR CHANNELS // GO & PGXPOOL',
+    gameIcon: 'anvil-impact',
+    bannerArt: './assets/art/realm-4-go.jpg',
+    accentHex: '#56b4d3',
+    branches: ['GO VALUE & MEMORY', 'GOROUTINES & SELECT', 'PGXPOOL & BACKPRESSURE'],
+    description:
+      'Step outside single-threaded JavaScript by building BeaconCRM’s compiled Go ingestion sidecar: interfaces, explicit error values, bounded worker goroutine pools, select channels, context deadlines, sqlc/pgxpool, 503 load shedding, and go test -race.',
+    bossId: 'boss-4-hydra',
   },
 ];

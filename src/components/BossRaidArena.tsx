@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { GameIconRune } from './GameIconRune';
+import { CodeEditor } from './CodeEditor';
 import { executeBossPhase1 } from '../engine/runners';
 import { compute3070Equilibrium } from '../engine/store';
 import { soundEngine } from '../engine/audio/soundEngine';
@@ -527,18 +528,18 @@ export const BossRaidArena: React.FC<BossRaidArenaProps> = ({
                   </div>
 
                   {currentTab && (
-                    <textarea
-                      className="gow-code-editor"
-                      style={{ minHeight: 330 }}
+                    <CodeEditor
+                      ariaLabel={`Boss Phase 1 editor: ${currentTab.filename}`}
+                      language={currentTab.language}
                       value={currentTab.editable ? userCode : currentTab.starterCode}
                       readOnly={!currentTab.editable}
-                      onChange={(e) => {
-                        if (currentTab.editable) setUserCode(e.target.value);
+                      onChange={(next) => {
+                        if (currentTab.editable) setUserCode(next);
                       }}
-                      onKeyDown={(e) => {
-                        if (currentTab.editable) handleEditorKeyDown(e);
+                      onExecuteShortcut={() => {
+                        if (currentTab.editable) void handlePhase1Strike();
                       }}
-                      spellCheck={false}
+                      minHeight="330px"
                     />
                   )}
 
